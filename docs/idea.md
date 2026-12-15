@@ -71,4 +71,5 @@ Otras mejoras:
 
 ## Repositorio
 
-- GitHub: _(pendiente de añadir el enlace)_
+- GitHub: https://github.com/miguelalonso-dev/fincatrack-practica
+- Trello: https://trello.com/b/FrGrPIAL

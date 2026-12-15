@@ -1,0 +1,17 @@
+# Dependencias y builds
+node_modules/
+dist/
+
+# Variables de entorno (contraseñas, claves)
+.env
+.env.*
+
+# Configuración local de editores y herramientas
+.vscode/
+.idea/
+.claude/
+CLAUDE.md
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
