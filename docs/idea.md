@@ -2,27 +2,27 @@
 
 ## Resumen
 
-FincaTrack es una aplicación web para llevar el registro de los trabajos de una finca de aguacates: qué se ha hecho, cuándo, en qué parcela y cuánto ha costado. Es la versión digital de la libreta donde apunto los trabajos de mi finca.
+FincaTrack es una aplicación web para llevar el registro de los trabajos de una finca de aguacates: qué se ha hecho, cuándo, en qué parcela y cuánto ha costado. Es la versión digital de la libreta donde se apuntan hoy los trabajos de la finca en la que trabajo.
 
 ## Origen de la idea
 
-Tengo una finca de aguacates en Molvízar (Granada) con 50 árboles Hass y 50 Bacon. Hasta ahora apunto cada trabajo en una libreta con su fecha, la parcela y lo que me gasto. Me inspiré en la idea de las **microapps**: una aplicación pequeña que resuelve un problema concreto y real.
+Trabajo en una finca de aguacates en Molvízar (Granada) con 50 árboles Hass y 50 Bacon. Llevo más de 9 años trabajando en el campo, así que conozco bien cómo funciona todo: los trabajos que se hacen, cuándo y, más o menos, lo que cuesta cada cosa. Hasta ahora cada trabajo se apunta en una libreta con su fecha, la parcela y lo que se gasta. Me inspiré en la idea de las **microapps**: una aplicación pequeña que resuelve un problema concreto y real.
 
 ## Problema que resuelve
 
 Con la libreta:
 
-- No sé cuánto llevo gastado sin sumar todo a mano.
-- No puedo ver los gastos separados por variedad (Hass y Bacon).
+- No se sabe cuánto se lleva gastado sin sumar todo a mano.
+- No se pueden ver los gastos separados por variedad (Hass y Bacon).
 - Cuesta encontrar un trabajo concreto o verlos ordenados por fecha.
-- Si me equivoco al apuntar algo, tengo que tachar.
+- Si alguien se equivoca al apuntar algo, hay que tachar.
 
-FincaTrack resuelve esto: apunto el trabajo una vez y la app lo ordena, lo suma y me deja corregirlo o borrarlo.
+FincaTrack resuelve esto: el trabajo se apunta una vez y la app lo ordena, lo suma y deja corregirlo o borrarlo.
 
 ## Usuario objetivo
 
-- **Principal:** pequeños agricultores y propietarios de fincas familiares (como yo) que hoy llevan el control en papel y quieren algo sencillo, sin programas complicados.
-- **Secundario:** personas que trabajan en la misma finca y necesitan ver qué trabajos se han hecho.
+- **Principal:** el dueño de la finca, que quiere saber qué trabajos se hacen y cuánto se gasta (y más adelante cuánto se gana), y otros pequeños agricultores o fincas familiares que hoy lo llevan en papel.
+- **Secundario:** los trabajadores de la finca (como yo), que apuntan los trabajos para que el dueño los vea.
 
 ## Funcionalidades principales (MVP)
 
@@ -30,7 +30,7 @@ La versión 1 se centra solo en los **aguacates (Hass y Bacon)**:
 
 - Apuntar un trabajo: fecha, parcela, variedad, tipo de trabajo, descripción y gasto.
 - Ver la lista de trabajos ordenada por fecha (el más reciente primero).
-- Editar un trabajo si me he equivocado.
+- Editar un trabajo si alguien se ha equivocado.
 - Eliminar un trabajo, con confirmación para no borrarlo por error.
 - Resumen de gastos: total, número de trabajos y gasto por variedad.
 - Validación del formulario con mensajes de error y de confirmación.

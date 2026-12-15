@@ -1,6 +1,6 @@
 # FincaTrack 🥑
 
-Aplicación web para registrar los trabajos de una finca de aguacates: qué se ha hecho, cuándo, en qué parcela y cuánto ha costado. Es la versión digital de la libreta donde apunto los trabajos de mi finca.
+Aplicación web para registrar los trabajos de una finca de aguacates: qué se ha hecho, cuándo, en qué parcela y cuánto ha costado. Es la versión digital de la libreta donde se apuntan hoy los trabajos de la finca en la que trabajo.
 
 Proyecto de la **Práctica 5 (fullstack)** del Grado Superior · CEAC.
 
@@ -58,6 +58,8 @@ fincatrack-practica/
 
 - [Idea del proyecto](docs/idea.md)
 - [Metodologías: Agile, Scrum y Kanban](docs/agile.md)
+- [Hooks de React](docs/hooks.md)
+- [Context API](docs/context.md)
 
 ## 👤 Autor
 
