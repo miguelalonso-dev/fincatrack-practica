@@ -1,12 +1,8 @@
 import type { Trabajo, Variedad } from '../types'
+import { euros } from '../utils/formato'
 
 interface Props {
   trabajos: Trabajo[]
-}
-
-// Formatea un número como euros: 1234.5 → "1.234,50 €"
-function euros(cantidad: number) {
-  return cantidad.toLocaleString('es-ES', { style: 'currency', currency: 'EUR' })
 }
 
 function ResumenGastos({ trabajos }: Props) {

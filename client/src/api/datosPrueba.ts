@@ -1,4 +1,5 @@
-import type { Trabajo } from './types'
+
+import type { Trabajo } from '../types'
 
 // Trabajos de ejemplo para probar la app sin backend
 export const trabajosPrueba: Trabajo[] = [

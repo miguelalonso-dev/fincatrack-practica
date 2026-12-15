@@ -1,4 +1,5 @@
 import type { Trabajo } from '../types'
+import { euros } from '../utils/formato'
 
 // Lo que recibe el componente desde fuera (props)
 interface Props {
@@ -45,7 +46,7 @@ function ListaTrabajos({ trabajos, onEliminar, onEditar }: Props) {
                                 Eliminar
                             </button>
                         </div>
-                        <span className="font-semibold">{trabajo.gasto} €</span>
+                        <span className="font-semibold">{euros(trabajo.gasto)}</span>
                     </div>
                 </li>
             ))}

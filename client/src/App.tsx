@@ -3,7 +3,7 @@ import ListaTrabajos from './components/ListaTrabajos'
 import FormularioTrabajo from './components/FormularioTrabajo'
 import ResumenGastos from './components/ResumenGastos'
 import type { NuevoTrabajo } from './components/FormularioTrabajo'
-import { trabajosPrueba } from './datosPrueba'
+import { trabajosPrueba } from './api/datosPrueba'
 import type { Trabajo } from './types'
 
 const CLAVE = 'fincatrack-trabajos'
