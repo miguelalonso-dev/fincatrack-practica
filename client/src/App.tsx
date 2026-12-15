@@ -2,43 +2,22 @@ import { useCallback, useState } from 'react'
 import ListaTrabajos from './components/ListaTrabajos'
 import FormularioTrabajo from './components/FormularioTrabajo'
 import ResumenGastos from './components/ResumenGastos'
-import type { NuevoTrabajo } from './components/FormularioTrabajo'
-import { trabajosPrueba } from './api/datosPrueba'
 import type { Trabajo } from './types'
-import { useLocalStorage } from './hooks/useLocalStorage'
+import { useTrabajos } from './hooks/useTrabajos'
 
 function App() {
-  // Lista de trabajos guardada en el navegador (custom hook)
-  const [trabajos, setTrabajos] = useLocalStorage<Trabajo[]>('fincatrack-trabajos', trabajosPrueba)
-  // Trabajo que se está editando (null = ninguno, estamos creando)
+  // Datos y funciones compartidos (vienen del contexto)
+  const { trabajos, agregarTrabajo, actualizarTrabajo, eliminarTrabajo } = useTrabajos()
+  // Trabajo que se está editando (solo le importa a esta pantalla)
   const [editando, setEditando] = useState<Trabajo | null>(null)
 
-  // Recibe los datos del formulario y añade el trabajo a la lista
-  const agregarTrabajo = useCallback(
-    (nuevo: NuevoTrabajo) => {
-      const trabajo = { ...nuevo, id: Date.now() }
-      setTrabajos((anteriores) => [trabajo, ...anteriores])
-    },
-    [setTrabajos],
-  )
-
-  // Quita de la lista el trabajo con ese id
-  const eliminarTrabajo = useCallback(
-    (id: number) => {
-      setTrabajos((anteriores) => anteriores.filter((t) => t.id !== id))
-    },
-    [setTrabajos],
-  )
-
-  // Sustituye el trabajo corregido en la lista y sale del modo edición
-  const actualizarTrabajo = useCallback(
+  // Guarda la corrección y sale del modo edición
+  const guardarCambios = useCallback(
     (actualizado: Trabajo) => {
-      setTrabajos((anteriores) =>
-        anteriores.map((t) => (t.id === actualizado.id ? actualizado : t)),
-      )
+      actualizarTrabajo(actualizado)
       setEditando(null)
     },
-    [setTrabajos],
+    [actualizarTrabajo],
   )
 
   // Pasa a modo edición y sube hasta el formulario
@@ -58,12 +37,12 @@ function App() {
           Registro de trabajos de la finca de aguacates
         </p>
 
-        <ResumenGastos trabajos={trabajos} />
+        <ResumenGastos />
         <FormularioTrabajo
           key={editando?.id ?? 'nuevo'}
           trabajoEditando={editando}
           onAgregar={agregarTrabajo}
-          onActualizar={actualizarTrabajo}
+          onActualizar={guardarCambios}
           onCancelar={cancelarEdicion}
         />
         <ListaTrabajos

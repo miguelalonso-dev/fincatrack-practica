@@ -1,35 +1,38 @@
-import type { Trabajo, Variedad } from '../types'
+import { useMemo } from 'react'
 import { euros } from '../utils/formato'
+import { useTrabajos } from '../hooks/useTrabajos'
 
-interface Props {
-  trabajos: Trabajo[]
-}
+// Resumen de gastos: coge los trabajos directamente del contexto (sin props)
+function ResumenGastos() {
+  const { trabajos } = useTrabajos()
 
-function ResumenGastos({ trabajos }: Props) {
-  // Suma de todos los gastos
-  const total = trabajos.reduce((suma, t) => suma + t.gasto, 0)
-
-  // Suma de los gastos de una variedad
-  function totalVariedad(variedad: Variedad) {
-    return trabajos
-      .filter((t) => t.variedad === variedad)
-      .reduce((suma, t) => suma + t.gasto, 0)
-  }
+  // useMemo: solo recalcula los totales cuando cambia la lista de trabajos
+  const totales = useMemo(() => {
+    let total = 0
+    let hass = 0
+    let bacon = 0
+    for (const t of trabajos) {
+      total += t.gasto
+      if (t.variedad === 'Hass') hass += t.gasto
+      if (t.variedad === 'Bacon') bacon += t.gasto
+    }
+    return { total, hass, bacon }
+  }, [trabajos])
 
   return (
     <section className="mb-6 grid grid-cols-3 gap-3 text-center">
       <div className="rounded-lg bg-green-700 p-4 text-white shadow">
         <p className="text-sm">Gasto total</p>
-        <p className="text-2xl font-bold">{euros(total)}</p>
+        <p className="text-2xl font-bold">{euros(totales.total)}</p>
         <p className="text-xs">{trabajos.length} trabajos</p>
       </div>
       <div className="rounded-lg bg-white p-4 shadow">
         <p className="text-sm text-gray-600">Hass</p>
-        <p className="text-2xl font-bold text-green-800">{euros(totalVariedad('Hass'))}</p>
+        <p className="text-2xl font-bold text-green-800">{euros(totales.hass)}</p>
       </div>
       <div className="rounded-lg bg-white p-4 shadow">
         <p className="text-sm text-gray-600">Bacon</p>
-        <p className="text-2xl font-bold text-green-800">{euros(totalVariedad('Bacon'))}</p>
+        <p className="text-2xl font-bold text-green-800">{euros(totales.bacon)}</p>
       </div>
     </section>
   )
