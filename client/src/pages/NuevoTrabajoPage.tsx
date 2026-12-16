@@ -12,7 +12,7 @@ function NuevoTrabajoPage() {
   const guardar = useCallback(
     (trabajo: NuevoTrabajo) => {
       agregarTrabajo(trabajo)
-      navigate('/')
+      navigate('/', { state: { mensaje: 'Trabajo guardado' } })
     },
     [agregarTrabajo, navigate],
   )

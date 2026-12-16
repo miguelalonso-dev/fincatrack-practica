@@ -15,7 +15,7 @@ function EditarTrabajoPage() {
   const guardarCambios = useCallback(
     (actualizado: Trabajo) => {
       actualizarTrabajo(actualizado)
-      navigate('/')
+      navigate('/', { state: { mensaje: 'Cambios guardados' } })
     },
     [actualizarTrabajo, navigate],
   )
