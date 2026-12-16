@@ -60,7 +60,9 @@ fincatrack-practica/
 - [Metodologías: Agile, Scrum y Kanban](docs/agile.md)
 - [Hooks de React](docs/hooks.md)
 - [Context API](docs/context.md)
+- [Rutas con React Router](docs/routing.md)
 - [Formularios: validación y mensajes](docs/forms.md)
+- [Componentes](docs/components.md)
 
 ## 👤 Autor
 
