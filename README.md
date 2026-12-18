@@ -15,7 +15,7 @@ Proyecto de la **Práctica 5 (fullstack)** del Grado Superior · CEAC.
 | Parte | Contenido | Estado |
 |---|---|---|
 | **Propuesta** (puntos 1–3) | Investigación Agile, idea del proyecto y tablero de Trello | ✅ Hecha |
-| **Frontend** (puntos 4–10) | React + TypeScript + Tailwind: CRUD de trabajos, resumen de gastos y `localStorage` | 🔨 En desarrollo |
+| **Frontend** (puntos 4–10) | React + TypeScript + Tailwind: CRUD de trabajos, rutas, Context, hooks, validación y `localStorage` | ✅ Hecho |
 | **Backend** (puntos 11–15) | API REST con Node.js + Express, despliegue y documentación final | ⏳ Pendiente |
 
 ## ✨ Funcionalidades (v1: aguacates Hass y Bacon)
@@ -64,6 +64,7 @@ fincatrack-practica/
 - [Formularios: validación y mensajes](docs/forms.md)
 - [Componentes](docs/components.md)
 - [Gestión del proyecto: Trello y Git](docs/project-management.md)
+- [Diseño y arquitectura](docs/design.md)
 
 ## 👤 Autor
 
