@@ -63,6 +63,7 @@ fincatrack-practica/
 - [Rutas con React Router](docs/routing.md)
 - [Formularios: validación y mensajes](docs/forms.md)
 - [Componentes](docs/components.md)
+- [Gestión del proyecto: Trello y Git](docs/project-management.md)
 
 ## 👤 Autor
 
