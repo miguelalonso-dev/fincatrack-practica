@@ -65,6 +65,7 @@ fincatrack-practica/
 - [Componentes](docs/components.md)
 - [Gestión del proyecto: Trello y Git](docs/project-management.md)
 - [Diseño y arquitectura](docs/design.md)
+- [Diseño de la interfaz: colores, animaciones, filtros y gráfico](docs/design-ui.md)
 
 ## 👤 Autor
 
