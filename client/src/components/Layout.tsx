@@ -9,7 +9,7 @@ function estiloEnlace({ isActive }: { isActive: boolean }) {
 
 function Layout() {
   return (
-    <main className="min-h-screen bg-green-50 p-8">
+    <main className="min-h-screen bg-green-50 p-4 sm:p-8">
       <div className="mx-auto max-w-5xl">
         <h1 className="text-4xl font-bold text-green-800">FincaTrack 🥑</h1>
         <p className="mt-2 mb-4 text-gray-600">

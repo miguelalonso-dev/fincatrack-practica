@@ -20,19 +20,20 @@ function ResumenGastos() {
   }, [trabajos])
 
   return (
-    <section className="mb-6 grid grid-cols-3 gap-3 text-center">
-      <div className="rounded-lg bg-green-700 p-4 text-white shadow">
+    // Móvil: 2 columnas (el total arriba, a todo el ancho). Pantallas medianas o más: 3 en fila
+    <section className="mb-6 grid grid-cols-2 gap-3 text-center sm:grid-cols-3">
+      <div className="col-span-2 rounded-lg bg-green-700 p-4 text-white shadow sm:col-span-1">
         <p className="text-sm">Gasto total</p>
-        <p className="text-2xl font-bold">{euros(totales.total)}</p>
+        <p className="text-xl font-bold sm:text-2xl">{euros(totales.total)}</p>
         <p className="text-xs">{trabajos.length} trabajos</p>
       </div>
       <div className="rounded-lg bg-white p-4 shadow">
         <p className="text-sm text-gray-600">Hass</p>
-        <p className="text-2xl font-bold text-green-800">{euros(totales.hass)}</p>
+        <p className="text-xl font-bold text-green-800 sm:text-2xl">{euros(totales.hass)}</p>
       </div>
       <div className="rounded-lg bg-white p-4 shadow">
         <p className="text-sm text-gray-600">Bacon</p>
-        <p className="text-2xl font-bold text-green-800">{euros(totales.bacon)}</p>
+        <p className="text-xl font-bold text-green-800 sm:text-2xl">{euros(totales.bacon)}</p>
       </div>
     </section>
   )
