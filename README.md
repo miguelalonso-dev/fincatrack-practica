@@ -66,6 +66,9 @@ fincatrack-practica/
 - [Gestión del proyecto: Trello y Git](docs/project-management.md)
 - [Diseño y arquitectura](docs/design.md)
 - [Diseño de la interfaz: colores, animaciones, filtros y gráfico](docs/design-ui.md)
+- [Arquitectura de datos: tablas y relaciones](docs/arquitectura-datos.md)
+- [Análisis SQL: consultas y resultados](docs/analisis-sql.md)
+- [Seguridad de la base de datos](docs/seguridad-db.md)
 
 ## 👤 Autor
 
