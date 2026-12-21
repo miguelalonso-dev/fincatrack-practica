@@ -36,7 +36,7 @@ function ListaTrabajos({ trabajos, onEliminar, onEditar }: Props) {
 
   return (
     <>
-      <ul className="space-y-3">
+      <ul className="grid gap-3 lg:grid-cols-2">
         {ordenados.map((trabajo) => (
           <TarjetaTrabajo
             key={trabajo.id}
