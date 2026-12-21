@@ -23,6 +23,9 @@ function Layout() {
           <NavLink to="/nuevo" className={estiloEnlace}>
             Nuevo trabajo
           </NavLink>
+          <NavLink to="/tarifas" className={estiloEnlace}>
+            Tarifas
+          </NavLink>
         </nav>
 
         {/* Aquí se pinta la página de la ruta actual */}

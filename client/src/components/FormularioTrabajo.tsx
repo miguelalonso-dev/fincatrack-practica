@@ -1,12 +1,15 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import type { Trabajo, TipoTrabajo, Variedad } from '../types'
+import { useTarifas } from '../hooks/useTarifas'
 
 // Un trabajo nuevo todavía no tiene id (se lo ponemos al guardarlo)
 export type NuevoTrabajo = Omit<Trabajo, 'id'>
 
 // Un mensaje de error por cada campo que se valida (todos opcionales)
-type Errores = Partial<Record<'fecha' | 'parcela' | 'variedad' | 'tipo' | 'gasto', string>>
+type Errores = Partial<
+    Record<'fecha' | 'parcela' | 'variedad' | 'tipo' | 'horas' | 'precioHora' | 'gasto', string>
+>
 
 interface Props {
     onAgregar: (trabajo: NuevoTrabajo) => void
@@ -16,6 +19,9 @@ interface Props {
 }
 
 function FormularioTrabajo({ onAgregar, trabajoEditando, onActualizar, onCancelar }: Props) {
+    // Las tarifas de la empresa, para rellenar el precio por hora
+    const [tarifas] = useTarifas()
+
     // Un estado para cada campo del formulario
     const [fecha, setFecha] = useState(trabajoEditando?.fecha ?? '')
     const [parcela, setParcela] = useState(trabajoEditando?.parcela ?? '')
@@ -24,8 +30,22 @@ function FormularioTrabajo({ onAgregar, trabajoEditando, onActualizar, onCancela
     const [tipo, setTipo] = useState<TipoTrabajo | ''>(trabajoEditando?.tipo ?? '')
     const [descripcion, setDescripcion] = useState(trabajoEditando?.descripcion ?? '')
     const [gasto, setGasto] = useState(trabajoEditando ? String(trabajoEditando.gasto) : '')
+    // Horas y precio por hora: opcionales (vacío = no se usan)
+    const [horas, setHoras] = useState(trabajoEditando?.horas?.toString() ?? '')
+    const [precioHora, setPrecioHora] = useState(trabajoEditando?.precioHora?.toString() ?? '')
     // Mensajes de error que se ven debajo de cada campo
     const [errores, setErrores] = useState<Errores>({})
+
+    // Si hay horas y precio por hora, el gasto se calcula solo
+    const calculaGasto = horas !== '' && precioHora !== ''
+    const gastoCalculado = Math.round(Number(horas) * Number(precioHora) * 100) / 100
+
+    // Al elegir el tipo, pone su tarifa como precio por hora (si la empresa la tiene)
+    function cambiarTipo(nuevoTipo: TipoTrabajo | '') {
+        setTipo(nuevoTipo)
+        const tarifa = nuevoTipo ? tarifas[nuevoTipo] : undefined
+        if (tarifa !== undefined) setPrecioHora(String(tarifa))
+    }
 
     // Comprueba los campos y devuelve los errores encontrados
     function validar(): Errores {
@@ -34,7 +54,11 @@ function FormularioTrabajo({ onAgregar, trabajoEditando, onActualizar, onCancela
         if (!parcela.trim()) nuevos.parcela = 'Indica la parcela'
         if (!variedad) nuevos.variedad = 'Elige la variedad'
         if (!tipo) nuevos.tipo = 'Elige el tipo de trabajo'
-        if (gasto === '' || Number.isNaN(Number(gasto)) || Number(gasto) < 0) nuevos.gasto = 'Indica el gasto (0 o más)'
+        if (horas !== '' && Number(horas) <= 0) nuevos.horas = 'Las horas tienen que ser más de 0'
+        if (horas === '' && precioHora !== '') nuevos.horas = 'Indica las horas'
+        if (precioHora !== '' && Number(precioHora) < 0) nuevos.precioHora = 'El precio no puede ser negativo'
+        if (precioHora === '' && horas !== '') nuevos.precioHora = 'Indica el precio por hora'
+        if (!calculaGasto && (gasto === '' || Number.isNaN(Number(gasto)) || Number(gasto) < 0)) nuevos.gasto = 'Indica el gasto (0 o más)'
         return nuevos
     }
 
@@ -52,7 +76,9 @@ function FormularioTrabajo({ onAgregar, trabajoEditando, onActualizar, onCancela
             variedad,
             tipo,
             descripcion: descripcion.trim(),
-            gasto: Number(gasto), // el input da texto; lo pasamos a número
+            horas: horas === '' ? undefined : Number(horas),
+            precioHora: precioHora === '' ? undefined : Number(precioHora),
+            gasto: calculaGasto ? gastoCalculado : Number(gasto), // calculado o escrito a mano
         }
 
         if (trabajoEditando) {
@@ -126,7 +152,7 @@ function FormularioTrabajo({ onAgregar, trabajoEditando, onActualizar, onCancela
                 Tipo de trabajo
                 <select
                     value={tipo}
-                    onChange={(e) => setTipo(e.target.value as TipoTrabajo | '')}
+                    onChange={(e) => cambiarTipo(e.target.value as TipoTrabajo | '')}
                     aria-invalid={!!errores.tipo}
                     className={estiloCampo('tipo')}
                 >
@@ -153,16 +179,48 @@ function FormularioTrabajo({ onAgregar, trabajoEditando, onActualizar, onCancela
             </label>
 
             <label>
+                Horas
+                <input
+                    type="number"
+                    min="0"
+                    step="0.5"
+                    placeholder="Ej.: 2"
+                    value={horas}
+                    onChange={(e) => setHoras(e.target.value)}
+                    aria-invalid={!!errores.horas}
+                    className={estiloCampo('horas')}
+                />
+                {errores.horas && <p className={estiloError}>{errores.horas}</p>}
+            </label>
+
+            <label>
+                Precio por hora (€)
+                <input
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    placeholder="Ej.: 6"
+                    value={precioHora}
+                    onChange={(e) => setPrecioHora(e.target.value)}
+                    aria-invalid={!!errores.precioHora}
+                    className={estiloCampo('precioHora')}
+                />
+                {errores.precioHora && <p className={estiloError}>{errores.precioHora}</p>}
+            </label>
+
+            <label>
                 Gasto (€)
                 <input
                     type="number"
                     min="0"
                     step="0.01"
-                    value={gasto}
+                    value={calculaGasto ? String(gastoCalculado) : gasto}
                     onChange={(e) => setGasto(e.target.value)}
+                    disabled={calculaGasto}
                     aria-invalid={!!errores.gasto}
-                    className={estiloCampo('gasto')}
+                    className={`${estiloCampo('gasto')} disabled:bg-gray-100`}
                 />
+                {calculaGasto && <p className="mt-1 text-sm text-gray-500">Se calcula solo: horas × precio</p>}
                 {errores.gasto && <p className={estiloError}>{errores.gasto}</p>}
             </label>
 

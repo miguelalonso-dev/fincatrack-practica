@@ -4,6 +4,7 @@ import InicioPage from './pages/InicioPage'
 import NuevoTrabajoPage from './pages/NuevoTrabajoPage'
 import EditarTrabajoPage from './pages/EditarTrabajoPage'
 import NotFoundPage from './pages/NotFoundPage'
+import TarifasPage from './pages/TarifasPage'
 
 function App() {
   return (
@@ -12,6 +13,7 @@ function App() {
         <Route index element={<InicioPage />} />
         <Route path="nuevo" element={<NuevoTrabajoPage />} />
         <Route path="editar/:id" element={<EditarTrabajoPage />} />
+        <Route path="tarifas" element={<TarifasPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

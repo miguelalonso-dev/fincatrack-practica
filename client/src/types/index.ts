@@ -19,4 +19,9 @@ export interface Trabajo {
   tipo: TipoTrabajo
   descripcion: string
   gasto: number        // en euros
+  horas?: number       // horas trabajadas (opcional)
+  precioHora?: number  // euros por hora (opcional)
 }
+
+// Precio por hora de cada tipo de trabajo (los que no tienen precio, no aparecen)
+export type Tarifas = Partial<Record<TipoTrabajo, number>>

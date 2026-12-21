@@ -20,6 +20,11 @@ function TarjetaTrabajo({ trabajo, onEditar, onEliminar }: Props) {
         {trabajo.parcela} · {trabajo.variedad}
       </p>
       <p className="mt-1">{trabajo.descripcion}</p>
+      {trabajo.horas !== undefined && trabajo.precioHora !== undefined && (
+        <p className="text-sm text-gray-600">
+          {trabajo.horas} h × {euros(trabajo.precioHora)}/h
+        </p>
+      )}
       <div className="mt-2 flex items-center justify-between">
         <div className="flex gap-3">
           <button
