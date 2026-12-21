@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router'
 import ResumenGastos from '../components/ResumenGastos'
 import ListaTrabajos from '../components/ListaTrabajos'
 import FiltrosTrabajos from '../components/FiltrosTrabajos'
+import GraficoGastos from '../components/GraficoGastos'
 import type { FiltroTipo, FiltroVariedad, Trabajo } from '../types'
 import { useTrabajos } from '../hooks/useTrabajos'
 
@@ -62,6 +63,7 @@ function InicioPage() {
       )}
       <FiltrosTrabajos variedad={variedad} tipo={tipo} onVariedad={setVariedad} onTipo={setTipo} />
       <ResumenGastos trabajos={filtrados} />
+      <GraficoGastos trabajos={filtrados} />
       {filtrados.length === 0 && trabajos.length > 0 ? (
         <p className="rounded-lg bg-white p-4 text-gray-600 shadow">
           No hay trabajos con estos filtros.{' '}
