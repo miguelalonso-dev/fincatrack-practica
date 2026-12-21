@@ -12,7 +12,7 @@ export type TipoTrabajo =
 
 // Un trabajo apuntado en la finca (como en la libreta)
 export interface Trabajo {
-  id: number
+  id: string           // UUID que genera la base de datos
   fecha: string        // formato AAAA-MM-DD, por ejemplo '2026-12-15'
   parcela: string
   variedad: Variedad

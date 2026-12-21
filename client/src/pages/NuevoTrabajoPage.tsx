@@ -1,4 +1,4 @@
-import { useCallback } from 'react'
+import { useCallback, useState } from 'react'
 import { useNavigate } from 'react-router'
 import FormularioTrabajo from '../components/FormularioTrabajo'
 import type { NuevoTrabajo } from '../components/FormularioTrabajo'
@@ -7,12 +7,18 @@ import { useTrabajos } from '../hooks/useTrabajos'
 function NuevoTrabajoPage() {
   const { agregarTrabajo, actualizarTrabajo } = useTrabajos()
   const navigate = useNavigate()
+  // Mensaje si el servidor no puede guardarlo
+  const [error, setError] = useState<string | null>(null)
 
-  // Guarda el trabajo y vuelve al inicio para verlo en la lista
+  // Lo guarda en el servidor y, cuando responde bien, vuelve al inicio
   const guardar = useCallback(
-    (trabajo: NuevoTrabajo) => {
-      agregarTrabajo(trabajo)
-      navigate('/', { state: { mensaje: 'Trabajo guardado' } })
+    async (trabajo: NuevoTrabajo) => {
+      try {
+        await agregarTrabajo(trabajo)
+        navigate('/', { state: { mensaje: 'Trabajo guardado' } })
+      } catch (e) {
+        setError(e instanceof Error ? e.message : 'No se pudo guardar el trabajo')
+      }
     },
     [agregarTrabajo, navigate],
   )
@@ -21,12 +27,19 @@ function NuevoTrabajoPage() {
   const volver = useCallback(() => navigate('/'), [navigate])
 
   return (
-    <FormularioTrabajo
-      trabajoEditando={null}
-      onAgregar={guardar}
-      onActualizar={actualizarTrabajo}
-      onCancelar={volver}
-    />
+    <>
+      {error && (
+        <p role="alert" className="mb-4 rounded-lg border border-red-300 bg-red-100 p-3 font-semibold text-red-800">
+          {error}
+        </p>
+      )}
+      <FormularioTrabajo
+        trabajoEditando={null}
+        onAgregar={guardar}
+        onActualizar={actualizarTrabajo}
+        onCancelar={volver}
+      />
+    </>
   )
 }
 

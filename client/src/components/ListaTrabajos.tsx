@@ -7,7 +7,7 @@ import TarjetaTrabajo from './TarjetaTrabajo'
 // Lo que recibe el componente desde fuera (props)
 interface Props {
   trabajos: Trabajo[]
-  onEliminar: (id: number) => void
+  onEliminar: (id: string) => void
   onEditar: (trabajo: Trabajo) => void
 }
 

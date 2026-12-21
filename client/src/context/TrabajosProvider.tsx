@@ -1,48 +1,65 @@
-import { useCallback, useMemo } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
 import { TrabajosContext } from './TrabajosContext'
 import type { TrabajosContextValor } from './TrabajosContext'
 import type { Trabajo } from '../types'
 import type { NuevoTrabajo } from '../components/FormularioTrabajo'
-import { useLocalStorage } from '../hooks/useLocalStorage'
-import { trabajosPrueba } from '../api/datosPrueba'
+import { borrarTrabajo, crearTrabajo, editarTrabajo, obtenerTrabajos } from '../api/trabajosApi'
 
 interface Props {
   children: ReactNode
 }
 
-// Provider: guarda los trabajos y los comparte con todos los componentes que envuelve
+// Provider: pide los trabajos al servidor y los comparte con todos los componentes
 function TrabajosProvider({ children }: Props) {
-  const [trabajos, setTrabajos] = useLocalStorage<Trabajo[]>('fincatrack-trabajos', trabajosPrueba)
+  const [trabajos, setTrabajos] = useState<Trabajo[]>([])
+  const [cargando, setCargando] = useState(true)
+  const [error, setError] = useState<string | null>(null)
 
-  const agregarTrabajo = useCallback(
-    (nuevo: NuevoTrabajo) => {
-      const trabajo = { ...nuevo, id: Date.now() }
-      setTrabajos((anteriores) => [trabajo, ...anteriores])
-    },
-    [setTrabajos],
-  )
+  // Al abrir la app, pide los trabajos al servidor (una sola vez)
+  useEffect(() => {
+    let cancelado = false // por si el componente se quita antes de que llegue la respuesta
+    obtenerTrabajos()
+      .then((lista) => {
+        if (!cancelado) setTrabajos(lista)
+      })
+      .catch((e: Error) => {
+        if (!cancelado) setError(`No se pudieron cargar los trabajos: ${e.message}`)
+      })
+      .finally(() => {
+        if (!cancelado) setCargando(false)
+      })
+    return () => {
+      cancelado = true
+    }
+  }, [])
 
-  const actualizarTrabajo = useCallback(
-    (actualizado: Trabajo) => {
-      setTrabajos((anteriores) =>
-        anteriores.map((t) => (t.id === actualizado.id ? actualizado : t)),
-      )
-    },
-    [setTrabajos],
-  )
+  // Crea el trabajo en el servidor y lo añade a la lista con el id que le ha dado
+  const agregarTrabajo = useCallback(async (nuevo: NuevoTrabajo) => {
+    const creado = await crearTrabajo(nuevo)
+    setTrabajos((anteriores) => [creado, ...anteriores])
+  }, [])
 
-  const eliminarTrabajo = useCallback(
-    (id: number) => {
+  // Guarda los cambios en el servidor y sustituye el trabajo en la lista
+  const actualizarTrabajo = useCallback(async (actualizado: Trabajo) => {
+    const guardado = await editarTrabajo(actualizado)
+    setTrabajos((anteriores) => anteriores.map((t) => (t.id === guardado.id ? guardado : t)))
+  }, [])
+
+  // Lo borra en el servidor y, si va bien, lo quita de la lista
+  const eliminarTrabajo = useCallback(async (id: string) => {
+    try {
+      await borrarTrabajo(id)
       setTrabajos((anteriores) => anteriores.filter((t) => t.id !== id))
-    },
-    [setTrabajos],
-  )
+    } catch (e) {
+      setError(`No se pudo borrar el trabajo: ${e instanceof Error ? e.message : ''}`)
+    }
+  }, [])
 
   // useMemo: el objeto solo cambia cuando cambia algo de dentro
   const valor = useMemo<TrabajosContextValor>(
-    () => ({ trabajos, agregarTrabajo, actualizarTrabajo, eliminarTrabajo }),
-    [trabajos, agregarTrabajo, actualizarTrabajo, eliminarTrabajo],
+    () => ({ trabajos, cargando, error, agregarTrabajo, actualizarTrabajo, eliminarTrabajo }),
+    [trabajos, cargando, error, agregarTrabajo, actualizarTrabajo, eliminarTrabajo],
   )
 
   return <TrabajosContext value={valor}>{children}</TrabajosContext>

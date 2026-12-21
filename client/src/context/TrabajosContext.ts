@@ -5,9 +5,12 @@ import type { NuevoTrabajo } from '../components/FormularioTrabajo'
 // Lo que el contexto comparte con los componentes
 export interface TrabajosContextValor {
   trabajos: Trabajo[]
-  agregarTrabajo: (nuevo: NuevoTrabajo) => void
-  actualizarTrabajo: (trabajo: Trabajo) => void
-  eliminarTrabajo: (id: number) => void
+  cargando: boolean        // true mientras llegan los trabajos del servidor
+  error: string | null     // mensaje si algo ha fallado
+  // Devuelven una promesa porque tienen que esperar la respuesta del servidor
+  agregarTrabajo: (nuevo: NuevoTrabajo) => Promise<void>
+  actualizarTrabajo: (trabajo: Trabajo) => Promise<void>
+  eliminarTrabajo: (id: string) => Promise<void>
 }
 
 // Crea el contexto. Empieza en null: todavía no hay ningún Provider

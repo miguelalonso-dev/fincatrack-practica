@@ -8,7 +8,7 @@ import type { FiltroTipo, FiltroVariedad, Trabajo } from '../types'
 import { useTrabajos } from '../hooks/useTrabajos'
 
 function InicioPage() {
-  const { trabajos, eliminarTrabajo } = useTrabajos()
+  const { trabajos, cargando, error, eliminarTrabajo } = useTrabajos()
   const navigate = useNavigate()
   const location = useLocation()
 
@@ -61,10 +61,17 @@ function InicioPage() {
           ✓ {mensaje}
         </p>
       )}
+      {error && (
+        <p role="alert" className="mb-4 rounded-lg border border-red-300 bg-red-100 p-3 font-semibold text-red-800">
+          {error}
+        </p>
+      )}
       <FiltrosTrabajos variedad={variedad} tipo={tipo} onVariedad={setVariedad} onTipo={setTipo} />
       <ResumenGastos trabajos={filtrados} />
       <GraficoGastos trabajos={filtrados} />
-      {filtrados.length === 0 && trabajos.length > 0 ? (
+      {cargando ? (
+        <p className="text-gray-500">Cargando trabajos…</p>
+      ) : filtrados.length === 0 && trabajos.length > 0 ? (
         <p className="rounded-lg bg-white p-4 text-gray-600 shadow">
           No hay trabajos con estos filtros.{' '}
           <button type="button" onClick={quitarFiltros} className="font-semibold text-green-700 underline">
