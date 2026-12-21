@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import ResumenGastos from '../components/ResumenGastos'
 import ListaTrabajos from '../components/ListaTrabajos'
-import type { Trabajo } from '../types'
+import FiltrosTrabajos from '../components/FiltrosTrabajos'
+import type { FiltroTipo, FiltroVariedad, Trabajo } from '../types'
 import { useTrabajos } from '../hooks/useTrabajos'
 
 function InicioPage() {
@@ -13,6 +14,19 @@ function InicioPage() {
   // Mensaje que manda la página anterior al guardar (por ejemplo "Trabajo guardado")
   const [mensaje, setMensaje] = useState<string | null>(
     (location.state as { mensaje?: string } | null)?.mensaje ?? null,
+  )
+
+  // Filtros elegidos (al principio, todo)
+  const [variedad, setVariedad] = useState<FiltroVariedad>('Todas')
+  const [tipo, setTipo] = useState<FiltroTipo>('Todos')
+
+  // Los trabajos que cumplen los filtros. useMemo: solo se recalcula si cambia algo
+  const filtrados = useMemo(
+    () =>
+      trabajos.filter(
+        (t) => (variedad === 'Todas' || t.variedad === variedad) && (tipo === 'Todos' || t.tipo === tipo),
+      ),
+    [trabajos, variedad, tipo],
   )
 
   // El mensaje se quita solo a los 3 segundos
@@ -30,6 +44,12 @@ function InicioPage() {
     [navigate],
   )
 
+  // Vuelve a enseñar todos los trabajos
+  function quitarFiltros() {
+    setVariedad('Todas')
+    setTipo('Todos')
+  }
+
   return (
     <>
       {mensaje && (
@@ -40,12 +60,18 @@ function InicioPage() {
           ✓ {mensaje}
         </p>
       )}
-      <ResumenGastos />
-      <ListaTrabajos
-        trabajos={trabajos}
-        onEliminar={eliminarTrabajo}
-        onEditar={editarTrabajo}
-      />
+      <FiltrosTrabajos variedad={variedad} tipo={tipo} onVariedad={setVariedad} onTipo={setTipo} />
+      <ResumenGastos trabajos={filtrados} />
+      {filtrados.length === 0 && trabajos.length > 0 ? (
+        <p className="rounded-lg bg-white p-4 text-gray-600 shadow">
+          No hay trabajos con estos filtros.{' '}
+          <button type="button" onClick={quitarFiltros} className="font-semibold text-green-700 underline">
+            Quitar filtros
+          </button>
+        </p>
+      ) : (
+        <ListaTrabajos trabajos={filtrados} onEliminar={eliminarTrabajo} onEditar={editarTrabajo} />
+      )}
     </>
   )
 }

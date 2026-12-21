@@ -25,3 +25,7 @@ export interface Trabajo {
 
 // Precio por hora de cada tipo de trabajo (los que no tienen precio, no aparecen)
 export type Tarifas = Partial<Record<TipoTrabajo, number>>
+
+// Lo que se puede elegir en los filtros: una opción concreta o todas
+export type FiltroVariedad = Variedad | 'Todas'
+export type FiltroTipo = TipoTrabajo | 'Todos'

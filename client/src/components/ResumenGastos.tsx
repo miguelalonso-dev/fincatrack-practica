@@ -1,11 +1,13 @@
 import { useMemo } from 'react'
+import type { Trabajo } from '../types'
 import { euros } from '../utils/formato'
-import { useTrabajos } from '../hooks/useTrabajos'
 
-// Resumen de gastos: coge los trabajos directamente del contexto (sin props)
-function ResumenGastos() {
-  const { trabajos } = useTrabajos()
+// Ahora recibe los trabajos por props: así el resumen cambia con los filtros
+interface Props {
+  trabajos: Trabajo[]
+}
 
+function ResumenGastos({ trabajos }: Props) {
   // useMemo: solo recalcula los totales cuando cambia la lista de trabajos
   const totales = useMemo(() => {
     let total = 0
@@ -25,7 +27,9 @@ function ResumenGastos() {
       <div className="col-span-2 rounded-lg bg-green-700 p-4 text-white shadow sm:col-span-1">
         <p className="text-sm">Gasto total</p>
         <p className="text-xl font-bold sm:text-2xl">{euros(totales.total)}</p>
-        <p className="text-xs">{trabajos.length} trabajos</p>
+        <p className="text-xs">
+          {trabajos.length} {trabajos.length === 1 ? 'trabajo' : 'trabajos'}
+        </p>
       </div>
       <div className="rounded-lg bg-white p-4 shadow">
         <p className="text-sm text-gray-600">Hass</p>
