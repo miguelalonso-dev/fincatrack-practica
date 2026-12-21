@@ -1,6 +1,8 @@
 import express from 'express'
+import type { NextFunction, Request, Response } from 'express'
 import cors from 'cors'
 import { tiposRouter } from './routes/tipos'
+import { trabajosRouter } from './routes/trabajos'
 
 // La aplicación de Express: aquí se juntan todas las rutas
 export const app = express()
@@ -16,5 +18,13 @@ app.get('/api/salud', (_req, res) => {
   res.json({ ok: true })
 })
 
-// Las rutas de los tipos de trabajo cuelgan de /api/tipos
+// Las rutas de los tipos y de los trabajos
 app.use('/api/tipos', tiposRouter)
+app.use('/api/trabajos', trabajosRouter)
+
+// Si una ruta falla, Express 5 llega aquí solo.
+// El error completo, a la consola del servidor; al usuario, un mensaje general
+app.use((error: unknown, _req: Request, res: Response, _next: NextFunction) => {
+  console.error('Error en el servidor:', error)
+  res.status(500).json({ error: 'Error en el servidor' })
+})
