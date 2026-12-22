@@ -6,37 +6,83 @@ Proyecto de la **Práctica 5 (fullstack)** del Grado Superior · CEAC.
 
 ## 🔗 Enlaces
 
+- **Aplicación desplegada:** https://fincatrack-practica.vercel.app
+- **API desplegada:** https://fincatrack-practica-api.vercel.app/api/trabajos
 - **Tablero de Trello:** https://trello.com/b/FrGrPIAL
 - **Repositorio:** https://github.com/miguelalonso-dev/fincatrack-practica
-- **Aplicación desplegada:** _(pendiente: se desplegará en Vercel)_
 
 ## 📌 Estado del proyecto
 
 | Parte | Contenido | Estado |
 |---|---|---|
 | **Propuesta** (puntos 1–3) | Investigación Agile, idea del proyecto y tablero de Trello | ✅ Hecha |
-| **Frontend** (puntos 4–10) | React + TypeScript + Tailwind: CRUD de trabajos, rutas, Context, hooks, validación y `localStorage` | ✅ Hecho |
-| **Backend** (puntos 11–15) | API REST con Node.js + Express, despliegue y documentación final | ⏳ Pendiente |
+| **Frontend** (puntos 4–10) | React + TypeScript + Tailwind: CRUD de trabajos, rutas, Context, hooks, validación, filtros y gráfico | ✅ Hecho |
+| **Base de datos** | PostgreSQL en Neon: esquema, datos de ejemplo, consultas y documentación | ✅ Hecha |
+| **Backend** (puntos 11–15) | API REST con Express + TypeScript conectada a Neon, y despliegue en Vercel | ✅ Hecho |
+| **ORM** | Investigación de Drizzle ORM | ⏳ Pendiente |
 
 ## ✨ Funcionalidades (v1: aguacates Hass y Bacon)
 
-- Apuntar trabajos: fecha, parcela, variedad, tipo de trabajo, descripción y gasto.
-- Lista de trabajos ordenada por fecha.
+- Apuntar trabajos: fecha, parcela, variedad, tipo de trabajo, descripción, horas, precio por hora y gasto.
+- Tarifas por hora de cada tipo de trabajo; el gasto se calcula solo (horas × precio).
+- Lista de trabajos ordenada por fecha, con un icono y un color para cada tipo.
 - Editar y eliminar trabajos (con confirmación).
-- Resumen de gastos: total, número de trabajos y gasto por variedad.
-- Los datos se guardan en el navegador (`localStorage`).
+- Filtros por variedad y por tipo de trabajo.
+- Resumen de gastos (total, Hass y Bacon) y gráfico de gasto por mes.
+- Diseño adaptado a móvil y ordenador.
+- Los trabajos se guardan en una base de datos **PostgreSQL** (Neon) a través de la API.
 
 ## 🛠️ Tecnologías
 
-- **Frontend:** React, TypeScript, Tailwind CSS v4 y Vite.
-- **Calidad:** ESLint.
-- **Organización:** Trello (metodología Kanban).
-- **Backend (segunda parte):** Node.js + Express.
-- **Despliegue:** Vercel.
+- **Frontend:** React, TypeScript, Tailwind CSS v4, React Router y Vite.
+- **Backend:** Node.js, Express 5 y TypeScript (tsx).
+- **Base de datos:** PostgreSQL en Neon, con el driver `@neondatabase/serverless`.
+- **Calidad:** ESLint y TypeScript en modo estricto.
+- **Organización:** Trello (metodología Kanban) y Git con Conventional Commits.
+- **Despliegue:** Vercel (un proyecto para el frontend y otro para la API).
+
+## 🔌 API
+
+| Método | Ruta | Qué hace |
+|---|---|---|
+| GET | `/api/salud` | Comprueba que el servidor responde |
+| GET | `/api/tipos` | Lista los tipos de trabajo con su tarifa |
+| GET | `/api/trabajos` | Lista los trabajos con el nombre de su tipo (JOIN) |
+| POST | `/api/trabajos` | Crea un trabajo |
+| PUT | `/api/trabajos/:id` | Edita un trabajo |
+| DELETE | `/api/trabajos/:id` | Borra un trabajo |
+
+Todas las consultas que reciben datos del usuario son **parametrizadas** (`$1`, `$2`…), y el servidor valida los datos antes de guardarlos.
 
 ## ▶️ Cómo ejecutarlo en local
 
-Necesitas tener instalado **Node.js**.
+Necesitas tener instalado **Node.js** y una base de datos PostgreSQL (por ejemplo, en Neon).
+
+### 1. Base de datos
+
+En el SQL Editor de Neon, ejecuta `sql/schema.sql` y después `sql/seed.sql`.
+
+### 2. Servidor
+
+Crea el archivo `server/.env` con la cadena de conexión (este archivo **no** se sube a GitHub):
+
+```
+DATABASE_URL=postgresql://usuario:contraseña@servidor/basededatos?sslmode=require
+```
+
+Y arranca el servidor:
+
+```bash
+cd server
+npm install
+npm run dev
+```
+
+El servidor queda en `http://localhost:3000`.
+
+### 3. Frontend
+
+En otra terminal:
 
 ```bash
 cd client
@@ -44,14 +90,27 @@ npm install
 npm run dev
 ```
 
-Después, abre `http://localhost:5173` en el navegador.
+Abre `http://localhost:5173`. Vite reenvía las peticiones a `/api` al servidor del puerto 3000.
+
+## 🚀 Despliegue
+
+La aplicación está desplegada en **Vercel** con dos proyectos del mismo repositorio:
+
+| Proyecto | Carpeta | Qué hace |
+|---|---|---|
+| `fincatrack-practica` | `client` | El frontend. Su `vercel.json` reenvía `/api` a la API y el resto de rutas a `index.html` (React Router) |
+| `fincatrack-practica-api` | `server` | La API de Express, con la variable de entorno `DATABASE_URL` |
+
+Cada `git push` a la rama `main` vuelve a desplegar los dos proyectos.
 
 ## 📁 Estructura
 
 ```
 fincatrack-practica/
 ├── client/   ← frontend (React + TypeScript + Tailwind)
-└── docs/     ← documentación del proyecto
+├── docs/     ← documentación del proyecto
+├── server/   ← backend (Express + TypeScript)
+└── sql/      ← base de datos: esquema, datos y consultas
 ```
 
 ## 📚 Documentación
