@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/:ruta*",
+      "destination": "https://fincatrack-practica-api.vercel.app/api/:ruta*"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
