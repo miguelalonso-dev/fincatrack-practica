@@ -1,6 +1,6 @@
 import { Router } from 'express'
 import type { Response } from 'express'
-import { sql } from '../lib/db'
+import { sql } from '../lib/db.js'
 
 // Las rutas de los trabajos: leer, crear, editar y borrar (CRUD)
 export const trabajosRouter = Router()

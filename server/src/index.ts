@@ -1,4 +1,4 @@
-import { app } from './app'
+import { app } from './app.js'
 
 // El puerto: el que diga la variable PORT o, si no hay, el 3000
 const PUERTO = Number(process.env.PORT ?? 3000)

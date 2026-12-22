@@ -1,8 +1,8 @@
 import express from 'express'
 import type { NextFunction, Request, Response } from 'express'
 import cors from 'cors'
-import { tiposRouter } from './routes/tipos'
-import { trabajosRouter } from './routes/trabajos'
+import { tiposRouter } from './routes/tipos.js'
+import { trabajosRouter } from './routes/trabajos.js'
 
 // La aplicación de Express: aquí se juntan todas las rutas
 export const app = express()
@@ -28,3 +28,6 @@ app.use((error: unknown, _req: Request, res: Response, _next: NextFunction) => {
   console.error('Error en el servidor:', error)
   res.status(500).json({ error: 'Error en el servidor' })
 })
+
+// Para Vercel: la app se exporta por defecto y Vercel la ejecuta como una función
+export default app

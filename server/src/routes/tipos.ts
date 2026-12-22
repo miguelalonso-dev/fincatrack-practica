@@ -1,5 +1,5 @@
 import { Router } from 'express'
-import { sql } from '../lib/db'
+import { sql } from '../lib/db.js'
 
 // Un "router" agrupa las rutas de una misma cosa: aquí, los tipos de trabajo
 export const tiposRouter = Router()
