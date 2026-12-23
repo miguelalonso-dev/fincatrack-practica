@@ -18,8 +18,10 @@ Proyecto de la **Práctica 5 (fullstack)** del Grado Superior · CEAC.
 | **Propuesta** (puntos 1–3) | Investigación Agile, idea del proyecto y tablero de Trello | ✅ Hecha |
 | **Frontend** (puntos 4–10) | React + TypeScript + Tailwind: CRUD de trabajos, rutas, Context, hooks, validación, filtros y gráfico | ✅ Hecho |
 | **Base de datos** | PostgreSQL en Neon: esquema, datos de ejemplo, consultas y documentación | ✅ Hecha |
-| **Backend** (puntos 11–15) | API REST con Express + TypeScript conectada a Neon, y despliegue en Vercel | ✅ Hecho |
-| **ORM** | Investigación de Drizzle ORM | ⏳ Pendiente |
+| **Backend** (puntos 11–15) | API REST con Express + TypeScript conectada a Neon, separada en routes, controllers y services, y desplegada en Vercel | ✅ Hecho |
+| **Pruebas** | 13 pruebas automáticas de la API (Vitest + Supertest) y pruebas manuales en Vercel | ✅ Hechas |
+| **ORM** | Investigación de Drizzle ORM | ✅ Hecha |
+| **Retrospectiva** | Qué ha ido bien, qué ha costado y qué haría distinto | ✅ Hecha |
 
 ## ✨ Funcionalidades (v1: aguacates Hass y Bacon)
 
@@ -37,7 +39,7 @@ Proyecto de la **Práctica 5 (fullstack)** del Grado Superior · CEAC.
 - **Frontend:** React, TypeScript, Tailwind CSS v4, React Router y Vite.
 - **Backend:** Node.js, Express 5 y TypeScript (tsx).
 - **Base de datos:** PostgreSQL en Neon, con el driver `@neondatabase/serverless`.
-- **Calidad:** ESLint y TypeScript en modo estricto.
+- **Calidad:** ESLint, TypeScript en modo estricto y pruebas con Vitest y Supertest.
 - **Organización:** Trello (metodología Kanban) y Git con Conventional Commits.
 - **Despliegue:** Vercel (un proyecto para el frontend y otro para la API).
 
@@ -53,6 +55,8 @@ Proyecto de la **Práctica 5 (fullstack)** del Grado Superior · CEAC.
 | DELETE | `/api/trabajos/:id` | Borra un trabajo |
 
 Todas las consultas que reciben datos del usuario son **parametrizadas** (`$1`, `$2`…), y el servidor valida los datos antes de guardarlos.
+
+El servidor está organizado **por capas**: las *routes* dicen qué URL va a cada función, los *controllers* validan los datos y responden con su código, y los *services* hacen las consultas SQL. Toda la API está explicada en [docs/api.md](docs/api.md).
 
 ## ▶️ Cómo ejecutarlo en local
 
@@ -92,6 +96,15 @@ npm run dev
 
 Abre `http://localhost:5173`. Vite reenvía las peticiones a `/api` al servidor del puerto 3000.
 
+### 4. Pruebas
+
+```bash
+cd server
+npm test
+```
+
+Ejecuta las 13 pruebas de la API. No necesitan la base de datos: el service se sustituye por un *mock*. Más detalles en [docs/testing.md](docs/testing.md).
+
 ## 🚀 Despliegue
 
 La aplicación está desplegada en **Vercel** con dos proyectos del mismo repositorio:
@@ -110,6 +123,10 @@ fincatrack-practica/
 ├── client/   ← frontend (React + TypeScript + Tailwind)
 ├── docs/     ← documentación del proyecto
 ├── server/   ← backend (Express + TypeScript)
+│   ├── src/routes/        ← qué URL va a cada función
+│   ├── src/controllers/   ← validan y responden
+│   ├── src/services/      ← las consultas SQL
+│   └── tests/             ← pruebas automáticas
 └── sql/      ← base de datos: esquema, datos y consultas
 ```
 
@@ -128,6 +145,10 @@ fincatrack-practica/
 - [Arquitectura de datos: tablas y relaciones](docs/arquitectura-datos.md)
 - [Análisis SQL: consultas y resultados](docs/analisis-sql.md)
 - [Seguridad de la base de datos](docs/seguridad-db.md)
+- [API y arquitectura por capas](docs/api.md)
+- [Pruebas](docs/testing.md)
+- [Investigación de Drizzle ORM](docs/drizzle.md)
+- [Retrospectiva final](docs/retrospective.md)
 
 ## 👤 Autor
 
