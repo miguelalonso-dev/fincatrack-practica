@@ -2,7 +2,7 @@
 
 En FincaTrack he hecho dos tipos de pruebas:
 
-1. **Pruebas automáticas** de la API, con Vitest y Supertest.
+1. **Pruebas automáticas** de la API, con Vitest y Supertest: 83 pruebas en 6 archivos.
 2. **Pruebas manuales** de la aplicación desplegada en Vercel.
 
 ## 1. Pruebas automáticas de la API
@@ -23,52 +23,48 @@ cd server
 npm test
 ```
 
-El script `test` de `server/package.json` ejecuta `vitest run`. Las pruebas están en `server/tests/api.test.ts`.
+El script `test` de `server/package.json` ejecuta `vitest run`. Las pruebas están en `server/tests/`.
 
 ### Sin tocar la base de datos (mocks)
 
-Las pruebas **no se conectan a Neon**. Con `vi.mock` sustituyo el service de trabajos (`trabajosService.ts`) por funciones falsas, y en cada prueba decido qué devuelven.
+Las pruebas **no se conectan a Neon**. Con `vi.mock` sustituyo una pieza por otra falsa y en cada prueba decido qué devuelve:
 
-Esto es posible gracias a la **arquitectura por capas** (ver [api.md](api.md)): como toda la parte de base de datos está en los services, puedo probar las routes y los controllers (la validación y los códigos de respuesta) sin tocar los datos reales.
+- En las pruebas de rutas, el falso es el **service** (`trabajosService.ts` o `tiposService.ts`). Así pruebo las routes y los controllers: la validación y los códigos de respuesta.
+- En las pruebas de los services, el falso es la **conexión** (`lib/db.ts`). Así veo exactamente qué consulta SQL se manda y con qué datos.
 
-Ventajas:
+Esto es posible gracias a la **arquitectura por capas** (ver [api.md](api.md)). Son rápidas (menos de un segundo), no crean ni borran trabajos de verdad y funcionan sin internet y sin `.env`.
 
-- Son muy rápidas (menos de medio segundo).
-- No crean ni borran trabajos de verdad.
-- Funcionan sin internet y sin `.env`.
+### Los 6 archivos
 
-### Lo que se prueba (13 pruebas)
-
-| Ruta | Prueba | Resultado esperado |
+| Archivo | Pruebas | Qué comprueba |
 |---|---|---|
-| GET /api/salud | El servidor responde | 200 y `{ ok: true }` |
-| GET /api/trabajos | Devuelve la lista del service | 200 y la lista |
-| GET /api/trabajos | La base de datos falla | 500 y un mensaje general |
-| POST /api/trabajos | Trabajo válido | 201 y el trabajo creado |
-| POST /api/trabajos | Fecha con formato incorrecto (`23/12/2026`) | 400 «La fecha no es válida» |
-| POST /api/trabajos | Variedad que no es Hass ni Bacon | 400 |
-| POST /api/trabajos | Gasto negativo | 400 |
-| POST /api/trabajos | Tipo que no existe | 400 «Ese tipo de trabajo no existe» |
-| PUT /api/trabajos/:id | Editar un trabajo | 200 y el trabajo editado |
-| PUT /api/trabajos/:id | El id no es un UUID | 404 |
-| PUT /api/trabajos/:id | El trabajo no existe | 404 «Trabajo no encontrado» |
-| DELETE /api/trabajos/:id | Borrar un trabajo | 204 |
-| DELETE /api/trabajos/:id | El trabajo no existe | 404 |
+| `api.test.ts` | 13 | El CRUD completo: 200, 201, 204, 400, 404 y 500 |
+| `validacion.test.ts` | 38 | 26 tipos de datos no válidos (fechas que no existen, textos largos, números como texto, números que no caben…), casos límite (29 de febrero, 50 caracteres justos, gasto 0) y la limpieza de los datos |
+| `seguridad.test.ts` | 18 | Cabeceras de helmet, CORS, JSON mal escrito (400), datos de más de 10 kB (413), rutas que no existen (404), path traversal, inyección SQL en la URL, errores sin detalles internos y textos con SQL o `<script>` |
+| `servicios.test.ts` | 10 | Que las consultas son parametrizadas: la inyección SQL va en la lista de parámetros y nunca en el texto SQL; que UPDATE y DELETE siempre llevan WHERE |
+| `tipos.test.ts` | 2 | GET /api/tipos y su error 500 |
+| `limite.test.ts` | 2 | El límite de peticiones: la 101 recibe 429 |
 
-En las pruebas de errores (400), también compruebo que **no se llama al service**: si los datos no son válidos, no llegan a la base de datos.
+`limite.test.ts` va en un archivo aparte porque Vitest ejecuta cada archivo por separado: así su contador empieza de cero y no bloquea las demás pruebas.
+
+En las pruebas de errores (400 y 404) también compruebo que **no se llama al service**: si los datos no son válidos, no llegan a la base de datos.
+
+### Comprobar que las pruebas detectan fallos
+
+Para asegurarme de que las pruebas sirven, quité a propósito una protección (helmet) y ejecuté `npm test`: fallaron 4 pruebas. Al volver a ponerla, las 83 pasaron.
 
 ### Resultado
 
 ```
- Test Files  1 passed (1)
-      Tests  13 passed (13)
+ Test Files  6 passed (6)
+      Tests  83 passed (83)
 ```
 
-Además, `npm run typecheck` revisa con TypeScript tanto `src` como `tests`, sin errores.
+Además, `npm run typecheck` revisa `src` y `tests` sin errores, y `npm audit` encuentra 0 vulnerabilidades.
 
 ## 2. Pruebas manuales en Vercel
 
-Después de separar el backend por capas, probé el CRUD completo en la aplicación desplegada (https://fincatrack-practica.vercel.app), comprobando el gasto total en cada paso:
+Después de cada cambio importante (las capas y la seguridad), probé el CRUD completo en la aplicación desplegada (https://fincatrack-practica.vercel.app), comprobando el gasto total en cada paso:
 
 | Paso | Acción | Resultado esperado | Resultado |
 |---|---|---|---|
@@ -78,7 +74,7 @@ Después de separar el backend por capas, probé el CRUD completo en la aplicaci
 | 4 | Borrarlo y confirmar | Total de nuevo 264 € | ✅ |
 | 5 | Recargar (F5) en /tarifas | La página carga, sin error 404 | ✅ |
 
-También comprobé que el formulario no deja guardar sin elegir el tipo de trabajo (sale el aviso en rojo) y que la API devuelve los 6 tipos con su tarifa en `/api/tipos`.
+También comprobé que el formulario no deja guardar sin el tipo de trabajo o sin el precio (sale el aviso en rojo), y en local que `/api/trabajos` devuelve los 6 trabajos y `/api/usuarios` responde `{"error":"Ruta no encontrada"}`.
 
 ## Qué se podría añadir
 

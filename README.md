@@ -19,7 +19,7 @@ Proyecto de la **Práctica 5 (fullstack)** del Grado Superior · CEAC.
 | **Frontend** (puntos 4–10) | React + TypeScript + Tailwind: CRUD de trabajos, rutas, Context, hooks, validación, filtros y gráfico | ✅ Hecho |
 | **Base de datos** | PostgreSQL en Neon: esquema, datos de ejemplo, consultas y documentación | ✅ Hecha |
 | **Backend** (puntos 11–15) | API REST con Express + TypeScript conectada a Neon, separada en routes, controllers y services, y desplegada en Vercel | ✅ Hecho |
-| **Pruebas** | 13 pruebas automáticas de la API (Vitest + Supertest) y pruebas manuales en Vercel | ✅ Hechas |
+| **Pruebas** | 83 pruebas automáticas de la API (Vitest + Supertest) y pruebas manuales en Vercel | ✅ Hechas |
 | **ORM** | Investigación de Drizzle ORM | ✅ Hecha |
 | **Retrospectiva** | Qué ha ido bien, qué ha costado y qué haría distinto | ✅ Hecha |
 
@@ -103,7 +103,7 @@ cd server
 npm test
 ```
 
-Ejecuta las 13 pruebas de la API. No necesitan la base de datos: el service se sustituye por un *mock*. Más detalles en [docs/testing.md](docs/testing.md).
+Ejecuta las 83 pruebas de la API. No necesitan la base de datos: el service se sustituye por un *mock*. Más detalles en [docs/testing.md](docs/testing.md).
 
 ## 🚀 Despliegue
 
@@ -145,6 +145,7 @@ fincatrack-practica/
 - [Arquitectura de datos: tablas y relaciones](docs/arquitectura-datos.md)
 - [Análisis SQL: consultas y resultados](docs/analisis-sql.md)
 - [Seguridad de la base de datos](docs/seguridad-db.md)
+- [Seguridad de la API](docs/seguridad-api.md)
 - [API y arquitectura por capas](docs/api.md)
 - [Pruebas](docs/testing.md)
 - [Investigación de Drizzle ORM](docs/drizzle.md)
