@@ -6,15 +6,15 @@ Proyecto de la **Práctica 5 (fullstack)** del Grado Superior · CEAC.
 
 ## 🔗 Enlaces
 
-- **Aplicación desplegada:** https://fincatrack-practica.vercel.app
-- **API desplegada:** https://fincatrack-practica-api.vercel.app/api/trabajos
-- **Tablero de Trello:** https://trello.com/b/FrGrPIAL
-- **Repositorio:** https://github.com/miguelalonso-dev/fincatrack-practica
+- **Aplicación desplegada:** <https://fincatrack-practica.vercel.app>
+- **API desplegada:** <https://fincatrack-practica-api.vercel.app/api/trabajos>
+- **Tablero de Trello:** <https://trello.com/b/FrGrPIAL>
+- **Repositorio:** <https://github.com/miguelalonso-dev/fincatrack-practica>
 
 ## 📌 Estado del proyecto
 
 | Parte | Contenido | Estado |
-|---|---|---|
+| --- | --- | --- |
 | **Propuesta** (puntos 1–3) | Investigación Agile, idea del proyecto y tablero de Trello | ✅ Hecha |
 | **Frontend** (puntos 4–10) | React + TypeScript + Tailwind: CRUD de trabajos, rutas, Context, hooks, validación, filtros y gráfico | ✅ Hecho |
 | **Base de datos** | PostgreSQL en Neon: esquema, datos de ejemplo, consultas y documentación | ✅ Hecha |
@@ -46,7 +46,7 @@ Proyecto de la **Práctica 5 (fullstack)** del Grado Superior · CEAC.
 ## 🔌 API
 
 | Método | Ruta | Qué hace |
-|---|---|---|
+| --- | --- | --- |
 | GET | `/api/salud` | Comprueba que el servidor responde |
 | GET | `/api/tipos` | Lista los tipos de trabajo con su tarifa |
 | GET | `/api/trabajos` | Lista los trabajos con el nombre de su tipo (JOIN) |
@@ -70,7 +70,7 @@ En el SQL Editor de Neon, ejecuta `sql/schema.sql` y después `sql/seed.sql`.
 
 Crea el archivo `server/.env` con la cadena de conexión (este archivo **no** se sube a GitHub):
 
-```
+```env
 DATABASE_URL=postgresql://usuario:contraseña@servidor/basededatos?sslmode=require
 ```
 
@@ -110,7 +110,7 @@ Ejecuta las 83 pruebas de la API. No necesitan la base de datos: el service se s
 La aplicación está desplegada en **Vercel** con dos proyectos del mismo repositorio:
 
 | Proyecto | Carpeta | Qué hace |
-|---|---|---|
+| --- | --- | --- |
 | `fincatrack-practica` | `client` | El frontend. Su `vercel.json` reenvía `/api` a la API y el resto de rutas a `index.html` (React Router) |
 | `fincatrack-practica-api` | `server` | La API de Express, con la variable de entorno `DATABASE_URL` |
 
@@ -118,7 +118,7 @@ Cada `git push` a la rama `main` vuelve a desplegar los dos proyectos.
 
 ## 📁 Estructura
 
-```
+```text
 fincatrack-practica/
 ├── client/   ← frontend (React + TypeScript + Tailwind)
 ├── docs/     ← documentación del proyecto
