@@ -1,5 +1,5 @@
-// Variedades de aguacate de la finca (v1: solo aguacates)
-export type Variedad = 'Hass' | 'Bacon'
+// Variedades de la finca: aguacates Hass y Bacon, naranjos y limonero (v2)
+export type Variedad = 'Hass' | 'Bacon' | 'Naranjo' | 'Limonero'
 
 // Tipos de trabajo que se hacen en la finca
 export type TipoTrabajo =

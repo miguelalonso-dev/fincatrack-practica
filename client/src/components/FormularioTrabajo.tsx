@@ -144,6 +144,8 @@ function FormularioTrabajo({ onAgregar, trabajoEditando, onActualizar, onCancela
                     <option value="">Selecciona…</option>
                     <option value="Hass">Hass</option>
                     <option value="Bacon">Bacon</option>
+                    <option value="Naranjo">Naranjo</option>
+                    <option value="Limonero">Limonero</option>
                 </select>
                 {errores.variedad && <p className={estiloError}>{errores.variedad}</p>}
             </label>

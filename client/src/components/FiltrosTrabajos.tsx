@@ -10,7 +10,7 @@ interface Props {
   onTipo: (tipo: FiltroTipo) => void
 }
 
-const VARIEDADES: FiltroVariedad[] = ['Todas', 'Hass', 'Bacon']
+const VARIEDADES: FiltroVariedad[] = ['Todas', 'Hass', 'Bacon', 'Naranjo', 'Limonero']
 
 // Un botón con forma de "pastilla": verde relleno si está elegido
 function BotonFiltro({ activo, onClick, children }: { activo: boolean; onClick: () => void; children: ReactNode }) {

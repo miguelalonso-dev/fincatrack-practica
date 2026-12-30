@@ -13,7 +13,7 @@ function Layout() {
       <div className="mx-auto max-w-5xl">
         <h1 className="text-4xl font-bold text-green-800">FincaTrack 🥑</h1>
         <p className="mt-2 mb-4 text-gray-600">
-          Registro de trabajos de la finca de aguacates
+          Registro de trabajos de la finca: aguacates, naranjos y limonero
         </p>
 
         <nav className="mb-6 flex gap-2">
