@@ -1,6 +1,6 @@
 # FincaTrack 🥑
 
-Aplicación web para registrar los trabajos de una finca de aguacates: qué se ha hecho, cuándo, en qué parcela y cuánto ha costado. Es la versión digital de la libreta donde se apuntan hoy los trabajos de la finca en la que trabajo.
+Aplicación web para registrar los trabajos de una finca: los aguacates Hass y Bacon, los 2 naranjos y el limonero. Apunta qué se ha hecho, cuándo, en qué parcela y cuánto ha costado. Es la versión digital de la libreta donde se apuntan hoy los trabajos de la finca en la que trabajo.
 
 Proyecto de la **Práctica 5 (fullstack)** del Grado Superior · CEAC.
 
@@ -19,18 +19,20 @@ Proyecto de la **Práctica 5 (fullstack)** del Grado Superior · CEAC.
 | **Frontend** (puntos 4–10) | React + TypeScript + Tailwind: CRUD de trabajos, rutas, Context, hooks, validación, filtros y gráfico | ✅ Hecho |
 | **Base de datos** | PostgreSQL en Neon: esquema, datos de ejemplo, consultas y documentación | ✅ Hecha |
 | **Backend** (puntos 11–15) | API REST con Express + TypeScript conectada a Neon, separada en routes, controllers y services, y desplegada en Vercel | ✅ Hecho |
-| **Pruebas** | 83 pruebas automáticas de la API (Vitest + Supertest) y pruebas manuales en Vercel | ✅ Hechas |
+| **Pruebas** | 85 pruebas automáticas de la API (Vitest + Supertest) y pruebas manuales en Vercel | ✅ Hechas |
 | **ORM** | Investigación de Drizzle ORM | ✅ Hecha |
 | **Retrospectiva** | Qué ha ido bien, qué ha costado y qué haría distinto | ✅ Hecha |
+| **Versión 2** | Los 2 naranjos y el limonero de la finca: base de datos, API, app y pruebas | ✅ Hecha |
 
-## ✨ Funcionalidades (v1: aguacates Hass y Bacon)
+## ✨ Funcionalidades (v2: aguacates Hass y Bacon, naranjos y limonero)
 
 - Apuntar trabajos: fecha, parcela, variedad, tipo de trabajo, descripción, horas, precio por hora y gasto.
+- Variedades: aguacate Hass, aguacate Bacon, naranjo y limonero.
 - Tarifas por hora de cada tipo de trabajo; el gasto se calcula solo (horas × precio).
 - Lista de trabajos ordenada por fecha, con un icono y un color para cada tipo.
 - Editar y eliminar trabajos (con confirmación).
 - Filtros por variedad y por tipo de trabajo.
-- Resumen de gastos (total, Hass y Bacon) y gráfico de gasto por mes.
+- Resumen de gastos (el total y una caja por variedad) y gráfico de gasto por mes.
 - Diseño adaptado a móvil y ordenador.
 - Los trabajos se guardan en una base de datos **PostgreSQL** (Neon) a través de la API.
 
@@ -103,7 +105,7 @@ cd server
 npm test
 ```
 
-Ejecuta las 83 pruebas de la API. No necesitan la base de datos: el service se sustituye por un *mock*. Más detalles en [docs/testing.md](docs/testing.md).
+Ejecuta las 85 pruebas de la API. No necesitan la base de datos: el service se sustituye por un *mock*. Más detalles en [docs/testing.md](docs/testing.md).
 
 ## 🚀 Despliegue
 
@@ -150,6 +152,7 @@ fincatrack-practica/
 - [Pruebas](docs/testing.md)
 - [Investigación de Drizzle ORM](docs/drizzle.md)
 - [Retrospectiva final](docs/retrospective.md)
+- [Versión 2: naranjos y limonero](docs/v2-plan.md)
 
 ## 👤 Autor
 

@@ -2,8 +2,8 @@
 
 En FincaTrack he hecho dos tipos de pruebas:
 
-1. **Pruebas automáticas** de la API, con Vitest y Supertest: 83 pruebas en 6 archivos.
-2. **Pruebas manuales** de la aplicación desplegada en Vercel.
+1. **Pruebas automáticas** de la API, con Vitest y Supertest: 85 pruebas en 6 archivos.
+2. **Pruebas manuales** de la aplicación, en local y desplegada en Vercel.
 
 ## 1. Pruebas automáticas de la API
 
@@ -39,7 +39,7 @@ Esto es posible gracias a la **arquitectura por capas** (ver [api.md](api.md)). 
 | Archivo | Pruebas | Qué comprueba |
 |---|---|---|
 | `api.test.ts` | 13 | El CRUD completo: 200, 201, 204, 400, 404 y 500 |
-| `validacion.test.ts` | 38 | 26 tipos de datos no válidos (fechas que no existen, textos largos, números como texto, números que no caben…), casos límite (29 de febrero, 50 caracteres justos, gasto 0) y la limpieza de los datos |
+| `validacion.test.ts` | 40 | 26 tipos de datos no válidos (fechas que no existen, textos largos, números como texto, números que no caben…), casos límite (29 de febrero, 50 caracteres justos, gasto 0), la limpieza de los datos y las variedades de la v2 (naranjo y limonero) |
 | `seguridad.test.ts` | 18 | Cabeceras de helmet, CORS, JSON mal escrito (400), datos de más de 10 kB (413), rutas que no existen (404), path traversal, inyección SQL en la URL, errores sin detalles internos y textos con SQL o `<script>` |
 | `servicios.test.ts` | 10 | Que las consultas son parametrizadas: la inyección SQL va en la lista de parámetros y nunca en el texto SQL; que UPDATE y DELETE siempre llevan WHERE |
 | `tipos.test.ts` | 2 | GET /api/tipos y su error 500 |
@@ -51,18 +51,20 @@ En las pruebas de errores (400 y 404) también compruebo que **no se llama al se
 
 ### Comprobar que las pruebas detectan fallos
 
-Para asegurarme de que las pruebas sirven, quité a propósito una protección (helmet) y ejecuté `npm test`: fallaron 4 pruebas. Al volver a ponerla, las 83 pasaron.
+Para asegurarme de que las pruebas sirven, quité a propósito una protección (helmet) y ejecuté `npm test`: fallaron 4 pruebas. Al volver a ponerla, pasaron todas (entonces eran 83).
 
 ### Resultado
 
 ```
  Test Files  6 passed (6)
-      Tests  83 passed (83)
+      Tests  85 passed (85)
 ```
 
 Además, `npm run typecheck` revisa `src` y `tests` sin errores, y `npm audit` encuentra 0 vulnerabilidades.
 
-## 2. Pruebas manuales en Vercel
+## 2. Pruebas manuales
+
+### Versión 1 en Vercel
 
 Después de cada cambio importante (las capas y la seguridad), probé el CRUD completo en la aplicación desplegada (https://fincatrack-practica.vercel.app), comprobando el gasto total en cada paso:
 
@@ -76,7 +78,20 @@ Después de cada cambio importante (las capas y la seguridad), probé el CRUD co
 
 También comprobé que el formulario no deja guardar sin el tipo de trabajo o sin el precio (sale el aviso en rojo), y en local que `/api/trabajos` devuelve los 6 trabajos y `/api/usuarios` responde `{"error":"Ruta no encontrada"}`.
 
+### Versión 2: naranjos y limonero
+
+La v2 la probé en local, con el servidor conectado a la rama `v2` de Neon, que tiene los 6 trabajos de antes y 3 nuevos de los naranjos y el limonero:
+
+| Paso | Acción | Resultado esperado | Resultado |
+|---|---|---|---|
+| 1 | Abrir la app | 9 trabajos, total 306 €, cajas Hass 200 €, Bacon 64 €, Naranjo 36 € y Limonero 6 € | ✅ |
+| 2 | Pulsar el filtro Naranjo | Solo sus 2 trabajos, total 36 € | ✅ |
+| 3 | Crear: Riego, Huerto, Limonero, 1 h × 6 €/h | Total 312 €, Limonero 12 € | ✅ |
+| 4 | En Neon, meter un trabajo con la variedad `Mango` | Error del CHECK `trabajos_variedad_check` | ✅ |
+
+Antes de juntar la rama `v2` con `main` también comprobé que `npm run lint` y `npm run build` del frontend terminan sin errores.
+
 ## Qué se podría añadir
 
-- Pruebas de los services contra una base de datos de pruebas (por ejemplo, una rama de Neon solo para tests).
+- Pruebas de los services contra una base de datos de pruebas, por ejemplo otra rama de Neon solo para tests, como la que usé para la v2.
 - Pruebas de los componentes de React con React Testing Library.

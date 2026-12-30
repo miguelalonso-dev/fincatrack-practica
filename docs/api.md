@@ -79,7 +79,7 @@ El controller comprueba los datos antes de llamar al service:
 |---|---|
 | fecha | Obligatoria, formato `AAAA-MM-DD` |
 | parcela | Obligatoria, no puede estar vacía |
-| variedad | `Hass` o `Bacon` |
+| variedad | `Hass`, `Bacon`, `Naranjo` o `Limonero` |
 | tipo | Obligatorio y tiene que existir en la tabla `tipos_trabajo` |
 | gasto | Número de 0 o más |
 | horas | Opcional; si viene, más de 0 |

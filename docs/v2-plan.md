@@ -12,9 +12,9 @@ En la finca, además de los 50 aguacates Hass y los 50 Bacon, hay 2 naranjos y u
 
 ## Opciones que he valorado
 
-| Opción | Ventaja | Inconveniente |
-| --- | --- | --- |
-| Ampliar las variedades con `Naranjo` y `Limonero` | Pocos cambios y no se rompe lo que ya funciona | La columna mezcla variedades de aguacate con tipos de árbol |
+| Opción                                              | Ventaja                                              | Inconveniente                                                       |
+| --------------------------------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------- |
+| Ampliar las variedades con `Naranjo` y `Limonero`   | Pocos cambios y no se rompe lo que ya funciona       | La columna mezcla variedades de aguacate con tipos de árbol         |
 | Crear una tabla nueva de cultivos con clave foránea | Más ordenado y se puede guardar el número de árboles | Hay que cambiar la base de datos, la API, el frontend y las pruebas |
 
 ## Decisión
@@ -23,12 +23,12 @@ Para la v2 amplío las variedades con `Naranjo` y `Limonero`. La tabla de cultiv
 
 ## Plan
 
-| Día | Qué voy a hacer |
-| --- | --- |
+| Día          | Qué voy a hacer                                                                                   |
+| ------------ | ------------------------------------------------------------------------------------------------- |
 | Miércoles 30 | Base de datos: cambiar el CHECK en Neon y meter trabajos de ejemplo de los naranjos y el limonero |
-| Jueves 31 | Servidor: que la API acepte las nuevas variedades y actualizar las pruebas |
-| Lunes 4 | Frontend: tipos, formulario, filtros, resumen y gráfico |
-| Martes 5 | Despliegue en Vercel, documentación y repaso |
+| Jueves 31    | Servidor: que la API acepte las nuevas variedades y actualizar las pruebas                        |
+| Lunes 4      | Frontend: tipos, formulario, filtros, resumen y gráfico                                           |
+| Martes 5     | Despliegue en Vercel, documentación y repaso                                                      |
 
 ## Cómo comprobaré que funciona
 
@@ -40,3 +40,12 @@ Para la v2 amplío las variedades con `Naranjo` y `Limonero`. La tabla de cultiv
 ## Rama
 
 Trabajo en la rama `v2` para no tocar la versión entregada en `main`. Cuando esté terminada y probada, la juntaré con `main`.
+
+## Resultado
+
+La v2 está terminada:
+
+- En Neon creé una rama `v2` de la base de datos para probar sin tocar la versión entregada. Allí cambié el CHECK para que admita `Naranjo` y `Limonero` y metí 3 trabajos de ejemplo. Comprobé que un `Mango` sigue dando error.
+- La API acepta las nuevas variedades. Hay 2 pruebas nuevas, una para cada una, y pasan las 85.
+- En la app salen los naranjos y el limonero en el formulario, en los filtros y en el resumen, con una caja por variedad.
+- Al acabar, pasé los cambios a la base de datos principal y junté la rama `v2` con `main`.
