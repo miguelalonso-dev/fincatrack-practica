@@ -17,7 +17,7 @@ CREATE TABLE trabajos (
   id          UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   fecha       DATE NOT NULL,
   parcela     VARCHAR(50) NOT NULL,
-  variedad    VARCHAR(10) NOT NULL CHECK (variedad IN ('Hass', 'Bacon')),
+   variedad    VARCHAR(10) NOT NULL CHECK (variedad IN ('Hass', 'Bacon', 'Naranjo', 'Limonero')),
   descripcion TEXT NOT NULL DEFAULT '',
   horas       NUMERIC(5, 2) CHECK (horas > 0),
   precio_hora NUMERIC(8, 2) CHECK (precio_hora >= 0),

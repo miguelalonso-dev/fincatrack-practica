@@ -24,3 +24,12 @@ INSERT INTO trabajos (fecha, parcela, variedad, descripcion, horas, precio_hora,
    (SELECT id FROM tipos_trabajo WHERE nombre = 'Tratamiento')),
   ('2026-12-20', 'Parcela 1', 'Hass', 'Poda después de la recogida', 6, 15, 90,
    (SELECT id FROM tipos_trabajo WHERE nombre = 'Poda'));
+
+-- v2: trabajos de los 2 naranjos y el limonero
+INSERT INTO trabajos (fecha, parcela, variedad, descripcion, horas, precio_hora, gasto, tipo_id) VALUES
+  ('2026-12-22', 'Huerto', 'Naranjo', 'Riego de los 2 naranjos', 1, 6, 6,
+   (SELECT id FROM tipos_trabajo WHERE nombre = 'Riego')),
+  ('2026-12-23', 'Huerto', 'Limonero', 'Abonado del limonero', 1, 6, 6,
+   (SELECT id FROM tipos_trabajo WHERE nombre = 'Abonado')),
+  ('2026-12-26', 'Huerto', 'Naranjo', 'Poda de los naranjos', 2, 15, 30,
+   (SELECT id FROM tipos_trabajo WHERE nombre = 'Poda'));
