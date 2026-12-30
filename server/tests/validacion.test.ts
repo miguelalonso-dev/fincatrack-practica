@@ -131,6 +131,11 @@ describe('POST /api/trabajos: datos válidos en el límite', () => {
       'id-del-riego',
     )
   })
+  
+  it.each(['Naranjo', 'Limonero'])('acepta la variedad %s (v2)', async (variedad) => {
+    const res = await enviar({ variedad })
+    expect(res.status).toBe(201)
+  })
 })
 
 describe('Limpieza de los datos antes de guardar', () => {

@@ -13,7 +13,7 @@ import {
 // No escribe SQL. Si la base de datos falla, Express 5 manda el error
 // al middleware de errores de app.ts, que responde con un 500.
 
-const VARIEDADES = ['Hass', 'Bacon']
+const VARIEDADES = ['Hass', 'Bacon', 'Naranjo', 'Limonero']
 const FORMATO_FECHA = /^\d{4}-\d{2}-\d{2}$/
 const FORMATO_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
@@ -44,7 +44,7 @@ function validar(body: unknown): { error: string } | { datos: DatosTrabajo } {
   if (typeof fecha !== 'string' || !esFechaReal(fecha)) return { error: 'La fecha no es válida' }
   if (typeof parcela !== 'string' || !parcela.trim()) return { error: 'Indica la parcela' }
   if (parcela.trim().length > MAX_PARCELA) return { error: `La parcela no puede tener más de ${MAX_PARCELA} caracteres` }
-  if (typeof variedad !== 'string' || !VARIEDADES.includes(variedad)) return { error: 'La variedad tiene que ser Hass o Bacon' }
+  if (typeof variedad !== 'string' || !VARIEDADES.includes(variedad)) return { error: 'La variedad tiene que ser Hass, Bacon, Naranjo o Limonero' }
   if (typeof tipo !== 'string' || !tipo.trim()) return { error: 'Indica el tipo de trabajo' }
   if (tipo.trim().length > MAX_TIPO) return { error: 'Ese tipo de trabajo no existe' }
   if (descripcion != null && typeof descripcion !== 'string') return { error: 'La descripción tiene que ser un texto' }

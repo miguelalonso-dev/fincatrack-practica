@@ -54,7 +54,7 @@ describe('GET /api/trabajos', () => {
   })
 
   it('responde 500 si la base de datos falla', async () => {
-    vi.spyOn(console, 'error').mockImplementation(() => {})
+    vi.spyOn(console, 'error').mockImplementation(() => { })
     vi.mocked(service.obtenerTrabajos).mockRejectedValue(new Error('Neon caído'))
     const res = await request(app).get('/api/trabajos')
     expect(res.status).toBe(500)
@@ -82,7 +82,7 @@ describe('POST /api/trabajos', () => {
   it('responde 400 si la variedad no es Hass ni Bacon', async () => {
     const res = await request(app).post('/api/trabajos').send({ ...trabajoValido, variedad: 'Reed' })
     expect(res.status).toBe(400)
-    expect(res.body.error).toBe('La variedad tiene que ser Hass o Bacon')
+    expect(res.body.error).toBe('La variedad tiene que ser Hass, Bacon, Naranjo o Limonero')
   })
 
   it('responde 400 si el gasto es negativo', async () => {
