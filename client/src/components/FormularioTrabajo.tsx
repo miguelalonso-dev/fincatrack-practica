@@ -12,9 +12,10 @@ type Errores = Partial<
 >
 
 interface Props {
-    onAgregar: (trabajo: NuevoTrabajo) => void
+    // Devuelven una promesa: así el formulario sabe cuándo ha terminado de guardar
+    onAgregar: (trabajo: NuevoTrabajo) => Promise<void>
     trabajoEditando: Trabajo | null
-    onActualizar: (trabajo: Trabajo) => void
+    onActualizar: (trabajo: Trabajo) => Promise<void>
     onCancelar: () => void
 }
 
@@ -35,16 +36,26 @@ function FormularioTrabajo({ onAgregar, trabajoEditando, onActualizar, onCancela
     const [precioHora, setPrecioHora] = useState(trabajoEditando?.precioHora?.toString() ?? '')
     // Mensajes de error que se ven debajo de cada campo
     const [errores, setErrores] = useState<Errores>({})
+    // true mientras se espera la respuesta del servidor (bloquea el botón)
+    const [guardando, setGuardando] = useState(false)
 
     // Si hay horas y precio por hora, el gasto se calcula solo
     const calculaGasto = horas !== '' && precioHora !== ''
     const gastoCalculado = Math.round(Number(horas) * Number(precioHora) * 100) / 100
 
-    // Al elegir el tipo, pone su tarifa como precio por hora (si la empresa la tiene)
+    // Al elegir el tipo, pone su tarifa como precio por hora (si la empresa la tiene).
+    // Si no la tiene, borra el precio que venía de la tarifa anterior,
+    // pero respeta el que se haya escrito a mano.
     function cambiarTipo(nuevoTipo: TipoTrabajo | '') {
+        const tarifaAnterior = tipo ? tarifas[tipo] : undefined // "tipo" aún es el de antes
+        const tarifaNueva = nuevoTipo ? tarifas[nuevoTipo] : undefined
         setTipo(nuevoTipo)
-        const tarifa = nuevoTipo ? tarifas[nuevoTipo] : undefined
-        if (tarifa !== undefined) setPrecioHora(String(tarifa))
+
+        if (tarifaNueva !== undefined) {
+            setPrecioHora(String(tarifaNueva))
+        } else if (tarifaAnterior !== undefined && Number(precioHora) === tarifaAnterior) {
+            setPrecioHora('')
+        }
     }
 
     // Comprueba los campos y devuelve los errores encontrados
@@ -62,7 +73,7 @@ function FormularioTrabajo({ onAgregar, trabajoEditando, onActualizar, onCancela
         return nuevos
     }
 
-    function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    async function handleSubmit(e: FormEvent<HTMLFormElement>) {
         e.preventDefault() // evita que la página se recargue
 
         const nuevos = validar()
@@ -81,12 +92,17 @@ function FormularioTrabajo({ onAgregar, trabajoEditando, onActualizar, onCancela
             gasto: calculaGasto ? gastoCalculado : Number(gasto), // calculado o escrito a mano
         }
 
-        if (trabajoEditando) {
-            // Editando: mantenemos su id para sustituirlo en la lista
-            onActualizar({ ...datos, id: trabajoEditando.id })
-        } else {
-            // Creando: el Provider le pondrá un id nuevo
-            onAgregar(datos)
+        setGuardando(true) // bloquea el botón antes de llamar al servidor
+        try {
+            if (trabajoEditando) {
+                // Editando: mantenemos su id para sustituirlo en la lista
+                await onActualizar({ ...datos, id: trabajoEditando.id })
+            } else {
+                // Creando: el servidor le pondrá un id nuevo
+                await onAgregar(datos)
+            }
+        } finally {
+            setGuardando(false) // vaya bien o mal, se desbloquea (para poder reintentar)
         }
     }
 
@@ -238,9 +254,10 @@ function FormularioTrabajo({ onAgregar, trabajoEditando, onActualizar, onCancela
                 )}
                 <button
                     type="submit"
-                    className="flex-1 rounded bg-green-700 p-2 font-semibold text-white hover:bg-green-800"
+                    disabled={guardando}
+                    className="flex-1 rounded bg-green-700 p-2 font-semibold text-white hover:bg-green-800 disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                    {trabajoEditando ? 'Guardar cambios' : 'Guardar trabajo'}
+                    {guardando ? 'Guardando…' : trabajoEditando ? 'Guardar cambios' : 'Guardar trabajo'}
                 </button>
             </div>
         </form>
