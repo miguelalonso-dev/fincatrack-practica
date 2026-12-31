@@ -49,6 +49,7 @@ function TrabajosProvider({ children }: Props) {
   // Lo borra en el servidor y, si va bien, lo quita de la lista
   const eliminarTrabajo = useCallback(async (id: string) => {
     try {
+      setError(null) // quita el aviso de un intento anterior
       await borrarTrabajo(id)
       setTrabajos((anteriores) => anteriores.filter((t) => t.id !== id))
     } catch (e) {

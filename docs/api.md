@@ -93,11 +93,13 @@ El controller comprueba los datos antes de llamar al service:
 | 201 | Trabajo creado |
 | 204 | Trabajo borrado |
 | 400 | Faltan datos o no son válidos (por ejemplo, `{ "error": "La fecha no es válida" }`) |
+| 401 | Falta la clave de administrador o no es correcta |
 | 404 | El trabajo no existe o el id no es un UUID válido |
 | 500 | Error del servidor o de la base de datos (el detalle solo sale en la consola) |
 
 ## Seguridad
 
+- Leer es público. POST, PUT y DELETE necesitan la cabecera `Authorization: Bearer <clave>`. La clave está en la variable de entorno `CLAVE_ADMIN` y la comprueba el middleware `exigirClave`.
 - Todas las consultas son **parametrizadas** (`$1`, `$2`…), así que no se puede hacer inyección SQL.
 - La cadena de conexión está en la variable de entorno `DATABASE_URL` (en `.env` en local y en Vercel en producción). Nunca se sube a GitHub.
 - Los errores internos no se enseñan al usuario: solo un mensaje general.

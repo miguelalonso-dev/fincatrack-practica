@@ -1,5 +1,6 @@
 import type { Trabajo } from '../types'
 import type { NuevoTrabajo } from '../components/FormularioTrabajo'
+import { leerClave } from './clave'
 
 // Así llega un trabajo del servidor: si no tiene horas o precio, vienen como null
 type TrabajoApi = Omit<Trabajo, 'horas' | 'precioHora'> & {
@@ -14,9 +15,14 @@ function desdeApi(t: TrabajoApi): Trabajo {
 
 // Hace la petición al servidor. Si responde con un error, lo lanza con su mensaje
 async function pedir<T>(url: string, opciones?: RequestInit): Promise<T> {
+  const clave = leerClave()
   const respuesta = await fetch(url, {
     ...opciones,
-    headers: { 'Content-Type': 'application/json' },
+    headers: {
+      'Content-Type': 'application/json',
+      // La clave solo se manda si la persona la ha escrito
+      ...(clave && { Authorization: `Bearer ${clave}` }),
+    },
   })
   if (!respuesta.ok) {
     const cuerpo = await respuesta.json().catch(() => null)

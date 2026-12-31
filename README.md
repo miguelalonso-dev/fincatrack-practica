@@ -19,7 +19,7 @@ Proyecto de la **Práctica 5 (fullstack)** del Grado Superior · CEAC.
 | **Frontend** (puntos 4–10) | React + TypeScript + Tailwind: CRUD de trabajos, rutas, Context, hooks, validación, filtros y gráfico | ✅ Hecho |
 | **Base de datos** | PostgreSQL en Neon: esquema, datos de ejemplo, consultas y documentación | ✅ Hecha |
 | **Backend** (puntos 11–15) | API REST con Express + TypeScript conectada a Neon, separada en routes, controllers y services, y desplegada en Vercel | ✅ Hecho |
-| **Pruebas** | 85 pruebas automáticas de la API (Vitest + Supertest) y pruebas manuales en Vercel | ✅ Hechas |
+| **Pruebas** | 96 pruebas automáticas de la API (Vitest + Supertest) y pruebas manuales en Vercel | ✅ Hechas |
 | **ORM** | Investigación de Drizzle ORM | ✅ Hecha |
 | **Retrospectiva** | Qué ha ido bien, qué ha costado y qué haría distinto | ✅ Hecha |
 | **Versión 2** | Los 2 naranjos y el limonero de la finca: base de datos, API, app y pruebas | ✅ Hecha |
@@ -70,10 +70,11 @@ En el SQL Editor de Neon, ejecuta `sql/schema.sql` y después `sql/seed.sql`.
 
 ### 2. Servidor
 
-Crea el archivo `server/.env` con la cadena de conexión (este archivo **no** se sube a GitHub):
+Crea el archivo `server/.env` con la cadena de conexión y la clave de administrador (este archivo **no** se sube a GitHub):
 
 ```env
 DATABASE_URL=postgresql://usuario:contraseña@servidor/basededatos?sslmode=require
+CLAVE_ADMIN=una-clave-larga-y-al-azar
 ```
 
 Y arranca el servidor:
@@ -105,7 +106,7 @@ cd server
 npm test
 ```
 
-Ejecuta las 85 pruebas de la API. No necesitan la base de datos: el service se sustituye por un *mock*. Más detalles en [docs/testing.md](docs/testing.md).
+Ejecuta las 96 pruebas de la API. No necesitan la base de datos: el service se sustituye por un *mock*. Más detalles en [docs/testing.md](docs/testing.md).
 
 ## 🚀 Despliegue
 
@@ -114,7 +115,7 @@ La aplicación está desplegada en **Vercel** con dos proyectos del mismo reposi
 | Proyecto | Carpeta | Qué hace |
 | --- | --- | --- |
 | `fincatrack-practica` | `client` | El frontend. Su `vercel.json` reenvía `/api` a la API y el resto de rutas a `index.html` (React Router) |
-| `fincatrack-practica-api` | `server` | La API de Express, con la variable de entorno `DATABASE_URL` |
+| `fincatrack-practica-api` | `server` | La API de Express, con las variables de entorno `DATABASE_URL` y `CLAVE_ADMIN` |
 
 Cada `git push` a la rama `main` vuelve a desplegar los dos proyectos.
 

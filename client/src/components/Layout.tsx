@@ -1,4 +1,5 @@
 import { NavLink, Outlet } from 'react-router'
+import Acceso from './Acceso'
 
 // Estilo del enlace del menú: verde relleno si es la página actual
 function estiloEnlace({ isActive }: { isActive: boolean }) {
@@ -16,7 +17,7 @@ function Layout() {
           Registro de trabajos de la finca: aguacates, naranjos y limonero
         </p>
 
-        <nav className="mb-6 flex gap-2">
+        <nav className="mb-6 flex flex-wrap gap-2">
           <NavLink to="/" end className={estiloEnlace}>
             Trabajos
           </NavLink>
@@ -26,6 +27,7 @@ function Layout() {
           <NavLink to="/tarifas" className={estiloEnlace}>
             Tarifas
           </NavLink>
+          <Acceso />
         </nav>
 
         {/* Aquí se pinta la página de la ruta actual */}

@@ -7,6 +7,7 @@ Medidas de seguridad del servidor de FincaTrack (Express 5 + TypeScript) y cómo
 | Medida | Dónde | Qué evita |
 |---|---|---|
 | Consultas parametrizadas (`$1`, `$2`…) | `services/` | Inyección SQL: los datos del usuario nunca van dentro del texto SQL |
+| Clave de administrador para escribir (`CLAVE_ADMIN`) | `middleware/exigirClave.ts` | Que alguien sin permiso cree, cambie o borre trabajos (responde 401) |
 | Validación de todos los datos | `trabajosController.ts` | Datos incorrectos, fechas que no existen, textos demasiado largos y números que no caben en la base de datos |
 | Cabeceras de seguridad con **helmet** | `app.ts` | Que se sepa que el servidor es Express (`X-Powered-By`), clickjacking (`X-Frame-Options`) y que el navegador adivine el tipo de contenido (`X-Content-Type-Options: nosniff`) |
 | **CORS** cerrado | `app.ts` | Que otras webs llamen a la API desde el navegador. Solo se permiten `https://fincatrack-practica.vercel.app` y `http://localhost:5173` |
@@ -38,10 +39,11 @@ Las pruebas automáticas (`cd server` y `npm test`) comprueban cada medida. Ver 
 - `seguridad.test.ts`: cabeceras, CORS, JSON mal escrito, datos de más de 10 kB, rutas que no existen, path traversal, inyección SQL en la URL, errores sin detalles y textos con SQL o `<script>`.
 - `servicios.test.ts`: los datos con inyección SQL van en la lista de parámetros y nunca en el texto SQL.
 - `validacion.test.ts`: 26 tipos de datos no válidos, casos límite y limpieza de los datos.
+- `permisos.test.ts`: sin clave o con una incorrecta no se puede crear, cambiar ni borrar.
 - `limite.test.ts`: la petición 101 recibe un 429.
 
 ## Lo que se podría añadir
 
-- **Login** (por ejemplo, con JWT) para que cada finca solo vea sus trabajos. Ahora la API es pública: cualquiera con la dirección puede leer y cambiar los trabajos de ejemplo.
+- **Login** (por ejemplo, con JWT) para que cada finca solo vea sus trabajos. Ahora leer es público y hay una sola clave de administrador para escribir.
 - Un límite de peticiones compartido entre las funciones de Vercel (con una base de datos como Redis), porque ahora cada instancia lleva su propio contador.
 - HTTPS ya lo pone Vercel; en un servidor propio habría que configurarlo.

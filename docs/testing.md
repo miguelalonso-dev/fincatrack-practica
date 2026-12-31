@@ -2,7 +2,7 @@
 
 En FincaTrack he hecho dos tipos de pruebas:
 
-1. **Pruebas automáticas** de la API, con Vitest y Supertest: 85 pruebas en 6 archivos.
+1. **Pruebas automáticas** de la API, con Vitest y Supertest: 96 pruebas en 7 archivos.
 2. **Pruebas manuales** de la aplicación, en local y desplegada en Vercel.
 
 ## 1. Pruebas automáticas de la API
@@ -34,7 +34,7 @@ Las pruebas **no se conectan a Neon**. Con `vi.mock` sustituyo una pieza por otr
 
 Esto es posible gracias a la **arquitectura por capas** (ver [api.md](api.md)). Son rápidas (menos de un segundo), no crean ni borran trabajos de verdad y funcionan sin internet y sin `.env`.
 
-### Los 6 archivos
+### Los 7 archivos
 
 | Archivo | Pruebas | Qué comprueba |
 |---|---|---|
@@ -43,6 +43,7 @@ Esto es posible gracias a la **arquitectura por capas** (ver [api.md](api.md)). 
 | `seguridad.test.ts` | 18 | Cabeceras de helmet, CORS, JSON mal escrito (400), datos de más de 10 kB (413), rutas que no existen (404), path traversal, inyección SQL en la URL, errores sin detalles internos y textos con SQL o `<script>` |
 | `servicios.test.ts` | 10 | Que las consultas son parametrizadas: la inyección SQL va en la lista de parámetros y nunca en el texto SQL; que UPDATE y DELETE siempre llevan WHERE |
 | `tipos.test.ts` | 2 | GET /api/tipos y su error 500 |
+| `permisos.test.ts` | 11 | Que sin clave (401), con una incorrecta (401) o sin clave configurada en el servidor (503) no se puede crear, cambiar ni borrar |
 | `limite.test.ts` | 2 | El límite de peticiones: la 101 recibe 429 |
 
 `limite.test.ts` va en un archivo aparte porque Vitest ejecuta cada archivo por separado: así su contador empieza de cero y no bloquea las demás pruebas.
@@ -57,7 +58,7 @@ Para asegurarme de que las pruebas sirven, quité a propósito una protección (
 
 ```
  Test Files  6 passed (6)
-      Tests  85 passed (85)
+      Tests  96 passed (96)
 ```
 
 Además, `npm run typecheck` revisa `src` y `tests` sin errores, y `npm audit` encuentra 0 vulnerabilidades.

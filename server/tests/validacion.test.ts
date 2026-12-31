@@ -4,6 +4,7 @@ import request from 'supertest'
 // Pruebas de la validación del controller: todos los datos raros que pueden llegar.
 // El service es falso (mock): así se ve si los datos malos llegan o no a la base de datos.
 process.env.DATABASE_URL ??= 'postgresql://prueba:prueba@localhost/prueba'
+process.env.CLAVE_ADMIN = 'clave-de-prueba'
 
 vi.mock('../src/services/trabajosService.js', () => ({
   obtenerTrabajos: vi.fn(),
@@ -15,6 +16,9 @@ vi.mock('../src/services/trabajosService.js', () => ({
 
 const service = await import('../src/services/trabajosService.js')
 const { app } = await import('../src/app.js')
+
+// Hace las peticiones con la clave de administrador
+const cliente = request.agent(app).set('Authorization', 'Bearer clave-de-prueba')
 
 const valido = {
   fecha: '2026-12-23',
@@ -29,7 +33,7 @@ const valido = {
 
 // Manda un POST con el trabajo válido cambiando solo lo que se indique
 function enviar(cambios: Record<string, unknown>) {
-  return request(app).post('/api/trabajos').send({ ...valido, ...cambios })
+  return cliente.post('/api/trabajos').send({ ...valido, ...cambios })
 }
 
 beforeEach(() => {
@@ -77,19 +81,19 @@ describe('POST /api/trabajos: datos no válidos', () => {
   })
 
   it('rechaza una petición sin cuerpo', async () => {
-    const res = await request(app).post('/api/trabajos')
+    const res = await cliente.post('/api/trabajos')
     expect(res.status).toBe(400)
     expect(res.body).toEqual({ error: 'Faltan los datos del trabajo' })
   })
 
   it('rechaza una lista en vez de un trabajo', async () => {
-    const res = await request(app).post('/api/trabajos').send([valido])
+    const res = await cliente.post('/api/trabajos').send([valido])
     expect(res.status).toBe(400)
     expect(service.crearTrabajo).not.toHaveBeenCalled()
   })
 
   it('también valida al editar (PUT)', async () => {
-    const res = await request(app)
+    const res = await cliente
       .put('/api/trabajos/3de87b15-c5f7-4b62-9670-761ad1002e50')
       .send({ ...valido, fecha: '2026-02-30' })
     expect(res.status).toBe(400)
