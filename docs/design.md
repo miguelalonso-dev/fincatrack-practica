@@ -1,5 +1,9 @@
 # Diseño y arquitectura
 
+> Este es el diseño de la primera parte, cuando los datos se guardaban en el navegador.
+> Ahora están en PostgreSQL y se piden a la API. El estado actual está en [api.md](api.md),
+> [arquitectura-datos.md](arquitectura-datos.md) y [v2-plan.md](v2-plan.md).
+
 Cómo está pensada FincaTrack por dentro: las capas, dónde viven los datos, cómo se mueven y cómo será la API del backend.
 
 ## Arquitectura general

@@ -57,7 +57,7 @@ Para asegurarme de que las pruebas sirven, quité a propósito una protección (
 ### Resultado
 
 ```
- Test Files  6 passed (6)
+ Test Files  7 passed (7)
       Tests  96 passed (96)
 ```
 

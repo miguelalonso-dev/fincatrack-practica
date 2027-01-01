@@ -46,6 +46,6 @@ Trabajo en la rama `v2` para no tocar la versión entregada en `main`. Cuando es
 La v2 está terminada:
 
 - En Neon creé una rama `v2` de la base de datos para probar sin tocar la versión entregada. Allí cambié el CHECK para que admita `Naranjo` y `Limonero` y metí 3 trabajos de ejemplo. Comprobé que un `Mango` sigue dando error.
-- La API acepta las nuevas variedades. Hay 2 pruebas nuevas, una para cada una, y pasan las 85.
+- La API acepta las nuevas variedades. Hay 2 pruebas nuevas, una para cada una, y pasaban las 85 que había entonces (ahora son 96, con las de la clave de administrador).
 - En la app salen los naranjos y el limonero en el formulario, en los filtros y en el resumen, con una caja por variedad.
 - Al acabar, pasé los cambios a la base de datos principal y junté la rama `v2` con `main`.

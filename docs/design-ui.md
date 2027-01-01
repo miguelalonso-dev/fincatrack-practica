@@ -44,7 +44,7 @@ Cada tipo tiene un icono y un color de borde. Están en un único sitio,
 ## 4. Filtros
 
 Componente `FiltrosTrabajos.tsx`, con dos filas de botones: **variedad**
-(Todas, Hass, Bacon) y **tipo** (Todos y los 6 tipos).
+(Todas, Hass, Bacon, Naranjo, Limonero) y **tipo** (Todos y los 6 tipos).
 
 - El estado de los filtros vive en `InicioPage`. El componente solo los
   enseña y avisa cuando cambian (datos por props, avisos por funciones).

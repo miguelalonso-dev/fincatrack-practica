@@ -20,7 +20,7 @@
 ```
 Layout                      ← título + menú + <Outlet />
 └── InicioPage
-    ├── ResumenGastos       ← total, Hass y Bacon
+    ├── ResumenGastos       ← total y una caja por variedad
     └── ListaTrabajos       ← ordena y controla el modal
         ├── TarjetaTrabajo  ← una por trabajo (.map)
         └── ModalConfirmacion
@@ -49,7 +49,7 @@ Antes este código estaba dentro del `.map()` de `ListaTrabajos` (27 líneas). A
 | Prop | Tipo | Para qué |
 |---|---|---|
 | `trabajos` | `Trabajo[]` | Los trabajos que se muestran |
-| `onEliminar` | `(id: number) => void` | Borra el trabajo cuando se confirma en el modal |
+| `onEliminar` | `(id: string) => void` | Borra el trabajo cuando se confirma en el modal |
 | `onEditar` | `(trabajo: Trabajo) => void` | Va a la página de editar |
 
 - Ordena por fecha (más reciente primero) con `useMemo`.
@@ -83,7 +83,7 @@ No sabe nada de trabajos: se podría reutilizar para confirmar cualquier cosa ca
 
 ### `ResumenGastos` y `Layout`
 
-- `ResumenGastos`: lee los trabajos con `useTrabajos()` y calcula con `useMemo` el total, el número de trabajos y el gasto de Hass y de Bacon.
+- `ResumenGastos`: lee los trabajos con `useTrabajos()` y calcula con `useMemo` el total, el número de trabajos y el gasto de cada variedad.
 - `Layout`: título, menú con `NavLink` y `<Outlet />` donde se pinta cada página. Ver [routing.md](routing.md).
 
 ## Por qué así

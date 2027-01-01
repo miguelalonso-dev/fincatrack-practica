@@ -37,7 +37,7 @@ Cada trabajo apuntado en la finca.
 | `id`          | UUID           | Clave primaria, se genera sola         |
 | `fecha`       | DATE           | Obligatorio                            |
 | `parcela`     | VARCHAR(50)    | Obligatorio                            |
-| `variedad`    | VARCHAR(10)    | Obligatorio, solo `Hass` o `Bacon`     |
+| `variedad`    | VARCHAR(10)    | Obligatorio: `Hass`, `Bacon`, `Naranjo` o `Limonero` |
 | `descripcion` | TEXT           | Obligatorio, vacío por defecto         |
 | `horas`       | NUMERIC(5, 2)  | Opcional, más de 0                     |
 | `precio_hora` | NUMERIC(8, 2)  | Opcional, 0 o más                      |
@@ -91,7 +91,7 @@ datos no deja guardar un trabajo con un tipo que no exista.
 | Archivo              | Qué hace                                                  |
 |----------------------|-----------------------------------------------------------|
 | `sql/schema.sql`     | Crea las tablas (se puede ejecutar varias veces)          |
-| `sql/seed.sql`       | Mete datos de ejemplo: 6 tipos y 6 trabajos               |
+| `sql/seed.sql`       | Mete datos de ejemplo: 6 tipos y 9 trabajos (3 son de la v2) |
 | `sql/consultas.sql`  | Consultas de práctica: JOIN, GROUP BY, INSERT, UPDATE…    |
 
 Para crear la base de datos desde cero: ejecutar `schema.sql` y después `seed.sql` en el

@@ -1,5 +1,8 @@
 # Análisis SQL
 
+> Los resultados son de la versión 1, con 6 trabajos. Con los 3 de la versión 2
+> (naranjos y limonero) hay 9 trabajos y el total es de 306 €.
+
 Consultas que he ejecutado en el SQL Editor de Neon sobre los datos de ejemplo
 (`sql/seed.sql`), con lo que hace cada una y el resultado que dio.
 Todas están en `sql/consultas.sql`.
@@ -100,5 +103,5 @@ VALUES ('2026-12-21', 'Parcela 1', 'Fuerte', 10, (SELECT id FROM tipos_trabajo W
 ```
 
 **Resultado:** error `violates check constraint "trabajos_variedad_check"`
-(código `23514`). La base de datos **rechaza** una variedad que no es Hass ni Bacon,
+(código `23514`). La base de datos **rechaza** una variedad que no está en la lista (en la v2: Hass, Bacon, Naranjo y Limonero),
 aunque alguien se salte el formulario del frontend.

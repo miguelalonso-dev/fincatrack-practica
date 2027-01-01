@@ -55,7 +55,7 @@ la base de datos rechaza los datos incorrectos:
 | Restricción        | Qué impide                                                  |
 |--------------------|-------------------------------------------------------------|
 | `NOT NULL`         | Guardar un trabajo sin fecha, parcela, variedad o gasto     |
-| `CHECK` variedad   | Una variedad que no sea Hass ni Bacon                       |
+| `CHECK` variedad   | Una variedad que no sea Hass, Bacon, Naranjo o Limonero     |
 | `CHECK` gasto      | Gastos, horas o precios negativos                           |
 | `UNIQUE` nombre    | Dos tipos de trabajo con el mismo nombre                    |
 | `REFERENCES`       | Un trabajo con un tipo que no existe                        |
