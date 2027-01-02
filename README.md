@@ -23,7 +23,7 @@ Proyecto de la **Práctica 5 (fullstack)** del Grado Superior · CEAC.
 | **ORM** | Investigación de Drizzle ORM | ✅ Hecha |
 | **Retrospectiva** | Qué ha ido bien, qué ha costado y qué haría distinto | ✅ Hecha |
 | **Versión 2** | Los 2 naranjos y el limonero de la finca: base de datos, API, app y pruebas | ✅ Hecha |
-| **Propuesta completa** | Inicio de sesión, tabla de parcelas con su filtro y resumen del mes | 🚧 En la rama `propuesta` |
+| **Propuesta completa** | Inicio de sesión, tabla de parcelas con su filtro y resumen del mes | ✅ Hecha |
 
 ## ✨ Funcionalidades (v2: aguacates Hass y Bacon, naranjos y limonero)
 

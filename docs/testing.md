@@ -99,12 +99,12 @@ Se prueba en local, con el servidor conectado a una rama de Neon que es una copi
 
 | Paso | Acción | Resultado esperado | Resultado |
 |---|---|---|---|
-| 1 | Abrir la app sin iniciar sesión | Se ven los trabajos, pero no los botones Editar y Eliminar | Pendiente |
-| 2 | Pulsar Nuevo trabajo | Pide iniciar sesión y, al entrar, abre el formulario | Pendiente |
-| 3 | Elegir una parcela en el filtro | Solo salen sus trabajos | Pendiente |
-| 4 | Mirar el resumen del mes | Cuántos trabajos hay de cada tipo, las horas y el gasto | Pendiente |
-| 5 | Crear un trabajo y borrarlo | El total vuelve a ser el de antes | Pendiente |
-| 6 | Cerrar sesión | Desaparecen los botones Editar y Eliminar | Pendiente |
+| 1 | Abrir la app sin iniciar sesión | Se ven los trabajos, pero no los botones Editar y Eliminar | ✅ |
+| 2 | Pulsar Nuevo trabajo | Pide iniciar sesión y, al entrar, abre el formulario | ✅ |
+| 3 | Elegir una parcela en el filtro | Solo salen sus trabajos | ✅ |
+| 4 | Mirar el resumen del mes | Cuántos trabajos hay de cada tipo, las horas y el gasto | ✅ |
+| 5 | Crear un trabajo y borrarlo | El total vuelve a ser el de antes | ✅ |
+| 6 | Cerrar sesión | Desaparecen los botones Editar y Eliminar | ✅ |
 
 ## Qué se podría añadir
 
