@@ -24,9 +24,12 @@ npm install react-router
 | `/` | `InicioPage` | Resumen de gastos y lista de trabajos |
 | `/nuevo` | `NuevoTrabajoPage` | Formulario vacío para apuntar un trabajo |
 | `/editar/:id` | `EditarTrabajoPage` | Formulario relleno con el trabajo de ese `id` |
+| `/entrar` | `EntrarPage` | Inicio de sesión |
 | `*` (cualquier otra) | `NotFoundPage` | Página 404 |
 
 Todas van dentro de `Layout`, que tiene el título y el menú.
+
+`/nuevo` y `/editar/:id` van además dentro de `RutaPrivada`: si no hay sesión, lleva a `/entrar` y recuerda a qué página ibas para volver después.
 
 ## Archivos
 

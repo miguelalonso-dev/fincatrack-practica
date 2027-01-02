@@ -2,7 +2,7 @@
 
 En FincaTrack he hecho dos tipos de pruebas:
 
-1. **Pruebas automáticas** de la API, con Vitest y Supertest: 96 pruebas en 7 archivos.
+1. **Pruebas automáticas** de la API, con Vitest y Supertest: 116 pruebas en 8 archivos.
 2. **Pruebas manuales** de la aplicación, en local y desplegada en Vercel.
 
 ## 1. Pruebas automáticas de la API
@@ -34,17 +34,18 @@ Las pruebas **no se conectan a Neon**. Con `vi.mock` sustituyo una pieza por otr
 
 Esto es posible gracias a la **arquitectura por capas** (ver [api.md](api.md)). Son rápidas (menos de un segundo), no crean ni borran trabajos de verdad y funcionan sin internet y sin `.env`.
 
-### Los 7 archivos
+### Los 8 archivos
 
 | Archivo | Pruebas | Qué comprueba |
 |---|---|---|
 | `api.test.ts` | 13 | El CRUD completo: 200, 201, 204, 400, 404 y 500 |
 | `validacion.test.ts` | 40 | 26 tipos de datos no válidos (fechas que no existen, textos largos, números como texto, números que no caben…), casos límite (29 de febrero, 50 caracteres justos, gasto 0), la limpieza de los datos y las variedades de la v2 (naranjo y limonero) |
-| `seguridad.test.ts` | 18 | Cabeceras de helmet, CORS, JSON mal escrito (400), datos de más de 10 kB (413), rutas que no existen (404), path traversal, inyección SQL en la URL, errores sin detalles internos y textos con SQL o `<script>` |
-| `servicios.test.ts` | 10 | Que las consultas son parametrizadas: la inyección SQL va en la lista de parámetros y nunca en el texto SQL; que UPDATE y DELETE siempre llevan WHERE |
+| `seguridad.test.ts` | 20 | Cabeceras de helmet, CORS, cambios desde otra web (403), JSON mal escrito (400), datos de más de 10 kB (413), rutas que no existen (404), path traversal, inyección SQL en la URL, errores sin detalles internos y textos con SQL o `<script>` |
+| `servicios.test.ts` | 12 | Que las consultas son parametrizadas: la inyección SQL va en la lista de parámetros y nunca en el texto SQL; que UPDATE y DELETE siempre llevan WHERE |
 | `tipos.test.ts` | 2 | GET /api/tipos y su error 500 |
-| `permisos.test.ts` | 11 | Que sin clave (401), con una incorrecta (401) o sin clave configurada en el servidor (503) no se puede crear, cambiar ni borrar |
-| `limite.test.ts` | 2 | El límite de peticiones: la 101 recibe 429 |
+| `permisos.test.ts` | 11 | Que sin sesión, o con una caducada o inventada, no se puede crear, cambiar ni borrar (401), y que leer es público |
+| `sesion.test.ts` | 16 | Entrar y salir, la cookie, que la contraseña no se guarda, y que al sexto intento se bloquea (429), también con 20 peticiones a la vez |
+| `limite.test.ts` | 2 | El límite de peticiones: la 301 recibe 429 |
 
 `limite.test.ts` va en un archivo aparte porque Vitest ejecuta cada archivo por separado: así su contador empieza de cero y no bloquea las demás pruebas.
 
@@ -57,8 +58,8 @@ Para asegurarme de que las pruebas sirven, quité a propósito una protección (
 ### Resultado
 
 ```
- Test Files  7 passed (7)
-      Tests  96 passed (96)
+ Test Files  8 passed (8)
+      Tests  116 passed (116)
 ```
 
 Además, `npm run typecheck` revisa `src` y `tests` sin errores, y `npm audit` encuentra 0 vulnerabilidades.
@@ -91,6 +92,19 @@ La v2 la probé en local, con el servidor conectado a la rama `v2` de Neon, que 
 | 4 | En Neon, meter un trabajo con la variedad `Mango` | Error del CHECK `trabajos_variedad_check` | ✅ |
 
 Antes de juntar la rama `v2` con `main` también comprobé que `npm run lint` y `npm run build` del frontend terminan sin errores.
+
+### Propuesta completa: sesión, parcelas y resumen del mes
+
+Se prueba en local, con el servidor conectado a una rama de Neon que es una copia de los datos:
+
+| Paso | Acción | Resultado esperado | Resultado |
+|---|---|---|---|
+| 1 | Abrir la app sin iniciar sesión | Se ven los trabajos, pero no los botones Editar y Eliminar | Pendiente |
+| 2 | Pulsar Nuevo trabajo | Pide iniciar sesión y, al entrar, abre el formulario | Pendiente |
+| 3 | Elegir una parcela en el filtro | Solo salen sus trabajos | Pendiente |
+| 4 | Mirar el resumen del mes | Cuántos trabajos hay de cada tipo, las horas y el gasto | Pendiente |
+| 5 | Crear un trabajo y borrarlo | El total vuelve a ser el de antes | Pendiente |
+| 6 | Cerrar sesión | Desaparecen los botones Editar y Eliminar | Pendiente |
 
 ## Qué se podría añadir
 

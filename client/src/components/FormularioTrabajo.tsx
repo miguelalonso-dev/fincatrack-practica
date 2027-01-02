@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { FormEvent } from 'react'
 import type { Trabajo, TipoTrabajo, Variedad } from '../types'
 import { useTarifas } from '../hooks/useTarifas'
+import { useTrabajos } from '../hooks/useTrabajos'
 
 // Un trabajo nuevo todavía no tiene id (se lo ponemos al guardarlo)
 export type NuevoTrabajo = Omit<Trabajo, 'id'>
@@ -22,6 +23,8 @@ interface Props {
 function FormularioTrabajo({ onAgregar, trabajoEditando, onActualizar, onCancelar }: Props) {
     // Las tarifas de la empresa, para rellenar el precio por hora
     const [tarifas] = useTarifas()
+    // Las parcelas que ya existen, para sugerirlas al escribir
+    const { parcelas } = useTrabajos()
 
     // Un estado para cada campo del formulario
     const [fecha, setFecha] = useState(trabajoEditando?.fecha ?? '')
@@ -140,12 +143,19 @@ function FormularioTrabajo({ onAgregar, trabajoEditando, onActualizar, onCancela
                 Parcela
                 <input
                     type="text"
-                    placeholder="Parcela 1"
+                    placeholder="Elige una o escribe una nueva"
+                    list="parcelas"
+                    maxLength={50}
                     value={parcela}
                     onChange={(e) => setParcela(e.target.value)}
                     aria-invalid={!!errores.parcela}
                     className={estiloCampo('parcela')}
                 />
+                <datalist id="parcelas">
+                    {parcelas.map((p) => (
+                        <option key={p.id} value={p.nombre} />
+                    ))}
+                </datalist>
                 {errores.parcela && <p className={estiloError}>{errores.parcela}</p>}
             </label>
 

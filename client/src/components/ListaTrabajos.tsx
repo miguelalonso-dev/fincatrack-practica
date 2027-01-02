@@ -7,11 +7,12 @@ import TarjetaTrabajo from './TarjetaTrabajo'
 // Lo que recibe el componente desde fuera (props)
 interface Props {
   trabajos: Trabajo[]
+  puedeEditar: boolean
   onEliminar: (id: string) => void
   onEditar: (trabajo: Trabajo) => void
 }
 
-function ListaTrabajos({ trabajos, onEliminar, onEditar }: Props) {
+function ListaTrabajos({ trabajos, puedeEditar, onEliminar, onEditar }: Props) {
   // Trabajo que se quiere borrar (null = modal cerrado)
   const [aEliminar, setAEliminar] = useState<Trabajo | null>(null)
 
@@ -41,6 +42,7 @@ function ListaTrabajos({ trabajos, onEliminar, onEditar }: Props) {
           <TarjetaTrabajo
             key={trabajo.id}
             trabajo={trabajo}
+            puedeEditar={puedeEditar}
             onEditar={onEditar}
             onEliminar={setAEliminar}
           />

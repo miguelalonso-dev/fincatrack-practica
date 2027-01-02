@@ -127,6 +127,12 @@ const { trabajos } = useTrabajos()
 
 Los componentes no saben de dónde salen los datos: solo llaman a `useTrabajos()`. Cuando en la segunda parte los datos vengan de la API de Express, **solo cambiará el Provider** (usará `fetch` en lugar de `localStorage`). El resto de componentes seguirá igual.
 
+## Un segundo contexto: la sesión
+
+`SesionContext`, `SesionProvider` y `useSesion` siguen el mismo esquema y comparten quién ha entrado (`usuario`), `entrar` y `salir`. Al abrir la app, el Provider pregunta a `GET /api/sesion`, porque la cookie es `HttpOnly` y JavaScript no puede leerla.
+
+Va en un contexto aparte porque es otro tema: el menú necesita la sesión, pero no los trabajos.
+
 ## Fuentes
 
 - Pasar datos en profundidad con contexto: https://es.react.dev/learn/passing-data-deeply-with-context

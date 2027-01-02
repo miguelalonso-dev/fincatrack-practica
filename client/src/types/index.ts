@@ -23,6 +23,13 @@ export interface Trabajo {
   precioHora?: number  // euros por hora (opcional)
 }
 
+// Una parcela (bancal) de la finca
+export interface Parcela {
+  id: string
+  nombre: string
+  trabajos: number     // cuántos trabajos tiene apuntados
+}
+
 // Precio por hora de cada tipo de trabajo (los que no tienen precio, no aparecen)
 export type Tarifas = Partial<Record<TipoTrabajo, number>>
 

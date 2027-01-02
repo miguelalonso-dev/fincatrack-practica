@@ -58,7 +58,9 @@ la base de datos rechaza los datos incorrectos:
 | `CHECK` variedad   | Una variedad que no sea Hass, Bacon, Naranjo o Limonero     |
 | `CHECK` gasto      | Gastos, horas o precios negativos                           |
 | `UNIQUE` nombre    | Dos tipos de trabajo con el mismo nombre                    |
-| `REFERENCES`       | Un trabajo con un tipo que no existe                        |
+| `REFERENCES`       | Un trabajo con un tipo o una parcela que no existen         |
+| `ON DELETE RESTRICT` | Borrar una parcela que tiene trabajos                     |
+| `UNIQUE` parcela y usuario | Dos iguales, aunque cambien las mayúsculas          |
 
 Lo comprobé intentando guardar la variedad «Fuerte»: la base de datos devolvió el error
 `23514` (*check_violation*) y no guardó nada.
@@ -95,6 +97,7 @@ trabajo»). Así no se enseñan nombres de tablas ni detalles que ayuden a un at
 | Riesgo                                   | Medida                                        |
 |------------------------------------------|-----------------------------------------------|
 | Que se filtre la contraseña              | `.env` en `.gitignore` y variables en Vercel  |
+| Que alguien vea la tabla `usuarios`       | Solo hay hashes con sal, no contraseñas       |
 | Inyección SQL                            | Consultas parametrizadas (`$1`, `$2`…)        |
 | Datos incorrectos                        | Validación en servidor + restricciones SQL    |
 | Que lean los datos por el camino         | Conexión cifrada con SSL                      |

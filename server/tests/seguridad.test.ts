@@ -4,7 +4,6 @@ import request from 'supertest'
 // Pruebas de seguridad de la API: cabeceras, CORS, cuerpo de la petición,
 // rutas que no existen e intentos de inyección.
 process.env.DATABASE_URL ??= 'postgresql://prueba:prueba@localhost/prueba'
-process.env.CLAVE_ADMIN = 'clave-de-prueba'
 
 vi.mock('../src/services/trabajosService.js', () => ({
   obtenerTrabajos: vi.fn(),
@@ -14,11 +13,16 @@ vi.mock('../src/services/trabajosService.js', () => ({
   borrarTrabajo: vi.fn(),
 }))
 
+// La sesión también es falsa: cualquier cookie vale como sesión iniciada
+vi.mock('../src/services/sesionService.js', () => ({
+  usuarioDeSesion: vi.fn(async () => ({ id: '1', nombre: 'prueba' })),
+}))
+
 const service = await import('../src/services/trabajosService.js')
 const { app } = await import('../src/app.js')
 
-// Hace las peticiones con la clave de administrador
-const cliente = request.agent(app).set('Authorization', 'Bearer clave-de-prueba')
+// Hace las peticiones con la sesión iniciada
+const cliente = request.agent(app).set('Cookie', 'sesion=token-de-prueba')
 
 const valido = {
   fecha: '2026-12-23',
@@ -79,6 +83,19 @@ describe('CORS: quién puede llamar a la API desde el navegador', () => {
   it('no permite una web desconocida', async () => {
     const res = await cliente.get('/api/salud').set('Origin', 'https://web-maliciosa.com')
     expect(res.headers['access-control-allow-origin']).toBeUndefined()
+  })
+})
+
+describe('CSRF: cambios que vienen de otra web', () => {
+  it('rechaza un POST desde una web desconocida aunque haya sesión', async () => {
+    const res = await cliente.post('/api/trabajos').set('Origin', 'https://web-maliciosa.com').send(valido)
+    expect(res.status).toBe(403)
+    expect(service.crearTrabajo).not.toHaveBeenCalled()
+  })
+
+  it('acepta un POST desde la app', async () => {
+    const res = await cliente.post('/api/trabajos').set('Origin', 'https://fincatrack-practica.vercel.app').send(valido)
+    expect(res.status).toBe(201)
   })
 })
 

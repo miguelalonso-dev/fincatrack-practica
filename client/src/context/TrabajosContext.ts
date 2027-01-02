@@ -1,10 +1,11 @@
 import { createContext } from 'react'
-import type { Trabajo } from '../types'
+import type { Parcela, Trabajo } from '../types'
 import type { NuevoTrabajo } from '../components/FormularioTrabajo'
 
 // Lo que el contexto comparte con los componentes
 export interface TrabajosContextValor {
   trabajos: Trabajo[]
+  parcelas: Parcela[]      // los bancales de la finca
   cargando: boolean        // true mientras llegan los trabajos del servidor
   error: string | null     // mensaje si algo ha fallado
   // Devuelven una promesa porque tienen que esperar la respuesta del servidor

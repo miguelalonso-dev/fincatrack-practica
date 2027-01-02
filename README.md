@@ -19,10 +19,11 @@ Proyecto de la **Práctica 5 (fullstack)** del Grado Superior · CEAC.
 | **Frontend** (puntos 4–10) | React + TypeScript + Tailwind: CRUD de trabajos, rutas, Context, hooks, validación, filtros y gráfico | ✅ Hecho |
 | **Base de datos** | PostgreSQL en Neon: esquema, datos de ejemplo, consultas y documentación | ✅ Hecha |
 | **Backend** (puntos 11–15) | API REST con Express + TypeScript conectada a Neon, separada en routes, controllers y services, y desplegada en Vercel | ✅ Hecho |
-| **Pruebas** | 96 pruebas automáticas de la API (Vitest + Supertest) y pruebas manuales en Vercel | ✅ Hechas |
+| **Pruebas** | 116 pruebas automáticas de la API (Vitest + Supertest) y pruebas manuales en Vercel | ✅ Hechas |
 | **ORM** | Investigación de Drizzle ORM | ✅ Hecha |
 | **Retrospectiva** | Qué ha ido bien, qué ha costado y qué haría distinto | ✅ Hecha |
 | **Versión 2** | Los 2 naranjos y el limonero de la finca: base de datos, API, app y pruebas | ✅ Hecha |
+| **Propuesta completa** | Inicio de sesión, tabla de parcelas con su filtro y resumen del mes | 🚧 En la rama `propuesta` |
 
 ## ✨ Funcionalidades (v2: aguacates Hass y Bacon, naranjos y limonero)
 
@@ -31,8 +32,10 @@ Proyecto de la **Práctica 5 (fullstack)** del Grado Superior · CEAC.
 - Tarifas por hora de cada tipo de trabajo; el gasto se calcula solo (horas × precio).
 - Lista de trabajos ordenada por fecha, con un icono y un color para cada tipo.
 - Editar y eliminar trabajos (con confirmación).
-- Filtros por variedad y por tipo de trabajo.
+- Inicio de sesión: ver los trabajos es público, pero para apuntar, editar o borrar hay que entrar con usuario y contraseña.
+- Filtros por variedad, por tipo de trabajo y por parcela (bancal).
 - Resumen de gastos (el total y una caja por variedad) y gráfico de gasto por mes.
+- Resumen del mes: cuántos trabajos hay de cada tipo, las horas y el gasto.
 - Diseño adaptado a móvil y ordenador.
 - Los trabajos se guardan en una base de datos **PostgreSQL** (Neon) a través de la API.
 
@@ -51,10 +54,14 @@ Proyecto de la **Práctica 5 (fullstack)** del Grado Superior · CEAC.
 | --- | --- | --- |
 | GET | `/api/salud` | Comprueba que el servidor responde |
 | GET | `/api/tipos` | Lista los tipos de trabajo con su tarifa |
-| GET | `/api/trabajos` | Lista los trabajos con el nombre de su tipo (JOIN) |
-| POST | `/api/trabajos` | Crea un trabajo |
-| PUT | `/api/trabajos/:id` | Edita un trabajo |
-| DELETE | `/api/trabajos/:id` | Borra un trabajo |
+| GET | `/api/parcelas` | Lista las parcelas con su número de trabajos |
+| GET | `/api/sesion` | Dice quién ha iniciado sesión |
+| POST | `/api/sesion` | Inicia sesión |
+| DELETE | `/api/sesion` | Cierra la sesión |
+| GET | `/api/trabajos` | Lista los trabajos con el nombre de su tipo y de su parcela (JOIN) |
+| POST | `/api/trabajos` | Crea un trabajo (con sesión) |
+| PUT | `/api/trabajos/:id` | Edita un trabajo (con sesión) |
+| DELETE | `/api/trabajos/:id` | Borra un trabajo (con sesión) |
 
 Todas las consultas que reciben datos del usuario son **parametrizadas** (`$1`, `$2`…), y el servidor valida los datos antes de guardarlos.
 
@@ -70,18 +77,18 @@ En el SQL Editor de Neon, ejecuta `sql/schema.sql` y después `sql/seed.sql`.
 
 ### 2. Servidor
 
-Crea el archivo `server/.env` con la cadena de conexión y la clave de administrador (este archivo **no** se sube a GitHub):
+Crea el archivo `server/.env` con la cadena de conexión (este archivo **no** se sube a GitHub):
 
 ```env
 DATABASE_URL=postgresql://usuario:contraseña@servidor/basededatos?sslmode=require
-CLAVE_ADMIN=una-clave-larga-y-al-azar
 ```
 
-Y arranca el servidor:
+Instala las librerías, crea tu usuario y arranca el servidor:
 
 ```bash
 cd server
 npm install
+npm run crear-usuario
 npm run dev
 ```
 
@@ -106,7 +113,7 @@ cd server
 npm test
 ```
 
-Ejecuta las 96 pruebas de la API. No necesitan la base de datos: el service se sustituye por un *mock*. Más detalles en [docs/testing.md](docs/testing.md).
+Ejecuta las 116 pruebas de la API. No necesitan la base de datos: el service se sustituye por un *mock*. Más detalles en [docs/testing.md](docs/testing.md).
 
 ## 🚀 Despliegue
 
@@ -115,7 +122,7 @@ La aplicación está desplegada en **Vercel** con dos proyectos del mismo reposi
 | Proyecto | Carpeta | Qué hace |
 | --- | --- | --- |
 | `fincatrack-practica` | `client` | El frontend. Su `vercel.json` reenvía `/api` a la API y el resto de rutas a `index.html` (React Router) |
-| `fincatrack-practica-api` | `server` | La API de Express, con las variables de entorno `DATABASE_URL` y `CLAVE_ADMIN` |
+| `fincatrack-practica-api` | `server` | La API de Express, con la variable de entorno `DATABASE_URL` |
 
 Cada `git push` a la rama `main` vuelve a desplegar los dos proyectos.
 
@@ -129,6 +136,8 @@ fincatrack-practica/
 │   ├── src/routes/        ← qué URL va a cada función
 │   ├── src/controllers/   ← validan y responden
 │   ├── src/services/      ← las consultas SQL
+│   ├── src/middleware/    ← comprueban la sesión y el origen
+│   ├── scripts/           ← crear usuarios
 │   └── tests/             ← pruebas automáticas
 └── sql/      ← base de datos: esquema, datos y consultas
 ```
@@ -136,6 +145,7 @@ fincatrack-practica/
 ## 📚 Documentación
 
 - [Idea del proyecto](docs/idea.md)
+- [Propuesta: qué prometí y dónde está](docs/propuesta.md)
 - [Metodologías: Agile, Scrum y Kanban](docs/agile.md)
 - [Hooks de React](docs/hooks.md)
 - [Context API](docs/context.md)

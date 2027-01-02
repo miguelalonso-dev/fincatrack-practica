@@ -1,15 +1,9 @@
 import { useMemo } from 'react'
 import type { Trabajo } from '../types'
-import { euros } from '../utils/formato'
+import { euros, nombreMes } from '../utils/formato'
 
 interface Props {
   trabajos: Trabajo[]
-}
-
-// Convierte '2026-12' en 'dic 2026'
-function nombreMes(clave: string): string {
-  const [anio, mes] = clave.split('-').map(Number)
-  return new Date(anio, mes - 1).toLocaleDateString('es-ES', { month: 'short', year: 'numeric' })
 }
 
 // Gráfico de barras del gasto de cada mes, hecho solo con Tailwind

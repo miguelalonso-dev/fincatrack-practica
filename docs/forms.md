@@ -36,7 +36,7 @@ Antes usaba `required` y el navegador mostraba su globo "Completa este campo": s
 | Campo | Regla | Mensaje |
 |---|---|---|
 | Fecha | Obligatoria | "Indica la fecha del trabajo" |
-| Parcela | Obligatoria (no valen solo espacios) | "Indica la parcela" |
+| Parcela | Obligatoria (no valen solo espacios). Sugiere las que ya existen y deja escribir una nueva | "Indica la parcela" |
 | Variedad | Hay que elegir una | "Elige la variedad" |
 | Tipo de trabajo | Hay que elegir uno | "Elige el tipo de trabajo" |
 | Gasto | Número, 0 o más | "Indica el gasto (0 o más)" |

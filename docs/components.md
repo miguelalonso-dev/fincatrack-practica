@@ -10,7 +10,7 @@
 
 | Tipo | Dónde | Qué hacen | Ejemplos |
 |---|---|---|---|
-| **Páginas** | `src/pages/` | Leen los datos del Context (`useTrabajos`) y deciden qué pasa al guardar o navegar | `InicioPage`, `NuevoTrabajoPage`, `EditarTrabajoPage`, `NotFoundPage` |
+| **Páginas** | `src/pages/` | Leen los datos del Context (`useTrabajos`) y deciden qué pasa al guardar o navegar | `InicioPage`, `NuevoTrabajoPage`, `EditarTrabajoPage`, `EntrarPage`, `NotFoundPage` |
 | **Componentes** | `src/components/` | Reciben todo por **props** y solo pintan y avisan. Se pueden reutilizar | `ListaTrabajos`, `TarjetaTrabajo`, `FormularioTrabajo`, `ModalConfirmacion` |
 
 `Layout` (menú) y `ResumenGastos` también están en `components/`, pero no reciben props: el `Layout` es el marco de todas las páginas y el resumen lee el Context porque siempre muestra todos los trabajos.
@@ -20,7 +20,10 @@
 ```
 Layout                      ← título + menú + <Outlet />
 └── InicioPage
+    ├── FiltrosTrabajos     ← variedad, tipo y parcela
     ├── ResumenGastos       ← total y una caja por variedad
+    ├── ResumenMes          ← trabajos de cada tipo, horas y gasto de un mes
+    ├── GraficoGastos       ← gasto por mes
     └── ListaTrabajos       ← ordena y controla el modal
         ├── TarjetaTrabajo  ← una por trabajo (.map)
         └── ModalConfirmacion
@@ -37,6 +40,7 @@ Pinta un trabajo: tipo, fecha, parcela, variedad, descripción y gasto, con los 
 | Prop | Tipo | Para qué |
 |---|---|---|
 | `trabajo` | `Trabajo` | El trabajo que se pinta |
+| `puedeEditar` | `boolean` | Si se ven los botones Editar y Eliminar (solo con sesión) |
 | `onEditar` | `(trabajo: Trabajo) => void` | Avisa de que se ha pulsado Editar |
 | `onEliminar` | `(trabajo: Trabajo) => void` | Avisa de que se ha pulsado Eliminar |
 
@@ -49,6 +53,7 @@ Antes este código estaba dentro del `.map()` de `ListaTrabajos` (27 líneas). A
 | Prop | Tipo | Para qué |
 |---|---|---|
 | `trabajos` | `Trabajo[]` | Los trabajos que se muestran |
+| `puedeEditar` | `boolean` | Se lo pasa a cada tarjeta |
 | `onEliminar` | `(id: string) => void` | Borra el trabajo cuando se confirma en el modal |
 | `onEditar` | `(trabajo: Trabajo) => void` | Va a la página de editar |
 
@@ -80,6 +85,19 @@ Validación y mensajes: ver [forms.md](forms.md).
 | `onCancelar` | `() => void` | Al pulsar Cancelar, Escape o fuera de la caja |
 
 No sabe nada de trabajos: se podría reutilizar para confirmar cualquier cosa cambiando el texto.
+
+### `ResumenMes`
+
+| Prop | Tipo | Para qué |
+|---|---|---|
+| `trabajos` | `Trabajo[]` | Los trabajos ya filtrados: si filtro por una parcela, el resumen es de esa parcela |
+
+- Saca de las fechas los meses que tienen trabajos y enseña el más reciente. Se puede elegir otro.
+- Con `useMemo` cuenta los trabajos de cada tipo y suma las horas y el gasto.
+
+### `RutaPrivada`
+
+No tiene props. Envuelve las páginas de apuntar y editar: si no hay sesión, lleva a `/entrar`. Es solo comodidad, porque quien protege los datos es el servidor.
 
 ### `ResumenGastos` y `Layout`
 

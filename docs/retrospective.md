@@ -5,9 +5,9 @@ FincaTrack es la versión digital de la libreta de la finca: una app fullstack p
 ## Qué he construido
 
 - **Frontend** con React 19, TypeScript y Tailwind: CRUD de trabajos, rutas con React Router, Context, custom hooks, formulario con validación, tarifas por tipo, filtros, gráfico de gasto por mes y diseño adaptado al móvil.
-- **Base de datos** PostgreSQL en Neon, con dos tablas relacionadas (`tipos_trabajo` y `trabajos`), restricciones y consultas con JOIN y GROUP BY.
+- **Base de datos** PostgreSQL en Neon, con tres tablas relacionadas (`parcelas`, `tipos_trabajo` y `trabajos`) y las del inicio de sesión, restricciones y consultas con JOIN y GROUP BY.
 - **API REST** con Express 5 y TypeScript, separada en routes, controllers y services, con consultas parametrizadas y validación.
-- **96 pruebas automáticas** con Vitest y Supertest, y pruebas manuales del CRUD en Vercel.
+- **116 pruebas automáticas** con Vitest y Supertest, y pruebas manuales del CRUD en Vercel.
 - **Despliegue** en Vercel con dos proyectos: la app y la API.
 - **Documentación** en `docs/` y un README con los enlaces y cómo ejecutarlo.
 
@@ -46,5 +46,5 @@ FincaTrack es la versión digital de la libreta de la finca: una app fullstack p
 - Usar en la web las tarifas de la base de datos: la tabla `tipos_trabajo` y la ruta `/api/tipos` ya existen.
 - Probar los services contra una base de datos de pruebas (una rama de Neon).
 - Pruebas de los componentes de React con React Testing Library.
-- Login para que varias fincas o empresas tengan sus propios datos.
+- Que varias fincas o empresas tengan sus propios datos.
 - Usar Drizzle ORM si el proyecto crece.

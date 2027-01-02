@@ -4,7 +4,6 @@ import request from 'supertest'
 // Pruebas de la validación del controller: todos los datos raros que pueden llegar.
 // El service es falso (mock): así se ve si los datos malos llegan o no a la base de datos.
 process.env.DATABASE_URL ??= 'postgresql://prueba:prueba@localhost/prueba'
-process.env.CLAVE_ADMIN = 'clave-de-prueba'
 
 vi.mock('../src/services/trabajosService.js', () => ({
   obtenerTrabajos: vi.fn(),
@@ -14,11 +13,16 @@ vi.mock('../src/services/trabajosService.js', () => ({
   borrarTrabajo: vi.fn(),
 }))
 
+// La sesión también es falsa: cualquier cookie vale como sesión iniciada
+vi.mock('../src/services/sesionService.js', () => ({
+  usuarioDeSesion: vi.fn(async () => ({ id: '1', nombre: 'prueba' })),
+}))
+
 const service = await import('../src/services/trabajosService.js')
 const { app } = await import('../src/app.js')
 
-// Hace las peticiones con la clave de administrador
-const cliente = request.agent(app).set('Authorization', 'Bearer clave-de-prueba')
+// Hace las peticiones con la sesión iniciada
+const cliente = request.agent(app).set('Cookie', 'sesion=token-de-prueba')
 
 const valido = {
   fecha: '2026-12-23',

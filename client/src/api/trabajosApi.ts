@@ -1,6 +1,6 @@
-import type { Trabajo } from '../types'
+import type { Parcela, Trabajo } from '../types'
 import type { NuevoTrabajo } from '../components/FormularioTrabajo'
-import { leerClave } from './clave'
+import { pedir } from './pedir'
 
 // Así llega un trabajo del servidor: si no tiene horas o precio, vienen como null
 type TrabajoApi = Omit<Trabajo, 'horas' | 'precioHora'> & {
@@ -11,26 +11,6 @@ type TrabajoApi = Omit<Trabajo, 'horas' | 'precioHora'> & {
 // Cambia los null por undefined, que es lo que usa el resto de la app
 function desdeApi(t: TrabajoApi): Trabajo {
   return { ...t, horas: t.horas ?? undefined, precioHora: t.precioHora ?? undefined }
-}
-
-// Hace la petición al servidor. Si responde con un error, lo lanza con su mensaje
-async function pedir<T>(url: string, opciones?: RequestInit): Promise<T> {
-  const clave = leerClave()
-  const respuesta = await fetch(url, {
-    ...opciones,
-    headers: {
-      'Content-Type': 'application/json',
-      // La clave solo se manda si la persona la ha escrito
-      ...(clave && { Authorization: `Bearer ${clave}` }),
-    },
-  })
-  if (!respuesta.ok) {
-    const cuerpo = await respuesta.json().catch(() => null)
-    throw new Error(cuerpo?.error ?? `Error ${respuesta.status}`)
-  }
-  // 204 = borrado, no trae contenido
-  if (respuesta.status === 204) return undefined as T
-  return respuesta.json() as Promise<T>
 }
 
 // GET /api/trabajos: todos los trabajos
@@ -60,4 +40,9 @@ export async function editarTrabajo(trabajo: Trabajo): Promise<Trabajo> {
 // DELETE /api/trabajos/:id: borra un trabajo
 export async function borrarTrabajo(id: string): Promise<void> {
   await pedir<void>(`/api/trabajos/${id}`, { method: 'DELETE' })
+}
+
+// GET /api/parcelas: las parcelas de la finca
+export async function obtenerParcelas(): Promise<Parcela[]> {
+  return pedir<Parcela[]>('/api/parcelas')
 }

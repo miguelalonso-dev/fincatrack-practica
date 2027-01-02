@@ -2,6 +2,9 @@
 
 > Los resultados son de la versión 1, con 6 trabajos. Con los 3 de la versión 2
 > (naranjos y limonero) hay 9 trabajos y el total es de 306 €.
+>
+> Entonces la parcela era un texto en `trabajos`. Ahora está en su tabla `parcelas`:
+> las consultas al día, con sus JOIN, están en `sql/consultas.sql`.
 
 Consultas que he ejecutado en el SQL Editor de Neon sobre los datos de ejemplo
 (`sql/seed.sql`), con lo que hace cada una y el resultado que dio.

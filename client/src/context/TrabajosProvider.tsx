@@ -2,9 +2,9 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
 import { TrabajosContext } from './TrabajosContext'
 import type { TrabajosContextValor } from './TrabajosContext'
-import type { Trabajo } from '../types'
+import type { Parcela, Trabajo } from '../types'
 import type { NuevoTrabajo } from '../components/FormularioTrabajo'
-import { borrarTrabajo, crearTrabajo, editarTrabajo, obtenerTrabajos } from '../api/trabajosApi'
+import { borrarTrabajo, crearTrabajo, editarTrabajo, obtenerParcelas, obtenerTrabajos } from '../api/trabajosApi'
 
 interface Props {
   children: ReactNode
@@ -13,8 +13,15 @@ interface Props {
 // Provider: pide los trabajos al servidor y los comparte con todos los componentes
 function TrabajosProvider({ children }: Props) {
   const [trabajos, setTrabajos] = useState<Trabajo[]>([])
+  const [parcelas, setParcelas] = useState<Parcela[]>([])
   const [cargando, setCargando] = useState(true)
   const [error, setError] = useState<string | null>(null)
+
+  // Pide las parcelas al abrir la app y cada vez que cambia la lista de trabajos.
+  // Si falla, se queda con las que había: el resto de la app funciona igual
+  useEffect(() => {
+    if (!cargando) obtenerParcelas().then(setParcelas, () => {})
+  }, [cargando, trabajos])
 
   // Al abrir la app, pide los trabajos al servidor (una sola vez)
   useEffect(() => {
@@ -59,8 +66,8 @@ function TrabajosProvider({ children }: Props) {
 
   // useMemo: el objeto solo cambia cuando cambia algo de dentro
   const valor = useMemo<TrabajosContextValor>(
-    () => ({ trabajos, cargando, error, agregarTrabajo, actualizarTrabajo, eliminarTrabajo }),
-    [trabajos, cargando, error, agregarTrabajo, actualizarTrabajo, eliminarTrabajo],
+    () => ({ trabajos, parcelas, cargando, error, agregarTrabajo, actualizarTrabajo, eliminarTrabajo }),
+    [trabajos, parcelas, cargando, error, agregarTrabajo, actualizarTrabajo, eliminarTrabajo],
   )
 
   return <TrabajosContext value={valor}>{children}</TrabajosContext>

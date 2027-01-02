@@ -39,7 +39,7 @@ La versión 1 se centra solo en los **aguacates (Hass y Bacon)**:
 
 ## Funcionalidades opcionales
 
-- Filtrar trabajos por variedad, tipo de trabajo o parcela.
+- Filtrar trabajos por variedad, tipo de trabajo o parcela. **(Hecho)**
 - Buscar trabajos por texto.
 - Campo de **horas trabajadas** para calcular el gasto automáticamente (horas × precio por hora).
 - Gráfico de gastos por mes.
@@ -57,7 +57,7 @@ La versión 1 se centra solo en los **aguacates (Hass y Bacon)**:
 
 Otras mejoras:
 
-- Usuarios e inicio de sesión para compartir la finca con quien trabaja en ella.
+- Que cada trabajo diga qué usuario lo apuntó. El inicio de sesión ya está hecho.
 - Registro de cosechas (kilos recogidos y ventas) para calcular el beneficio, no solo el gasto.
 - Recordatorios de riego, abonado y tratamientos.
 - Versión instalable en el móvil (PWA) para apuntar los trabajos desde la propia finca.

@@ -1,13 +1,16 @@
 import type { ReactNode } from 'react'
-import type { FiltroTipo, FiltroVariedad } from '../types'
+import type { FiltroTipo, FiltroVariedad, Parcela } from '../types'
 import { ESTILO_TIPO, TIPOS } from '../utils/estiloTipo'
 
 // Lo que recibe desde fuera: qué está elegido y qué hacer al cambiarlo
 interface Props {
   variedad: FiltroVariedad
   tipo: FiltroTipo
+  parcela: string // '' = todas
+  parcelas: Parcela[]
   onVariedad: (variedad: FiltroVariedad) => void
   onTipo: (tipo: FiltroTipo) => void
+  onParcela: (parcela: string) => void
 }
 
 const VARIEDADES: FiltroVariedad[] = ['Todas', 'Hass', 'Bacon', 'Naranjo', 'Limonero']
@@ -30,8 +33,8 @@ function BotonFiltro({ activo, onClick, children }: { activo: boolean; onClick: 
   )
 }
 
-// Filtros por variedad y por tipo de trabajo
-function FiltrosTrabajos({ variedad, tipo, onVariedad, onTipo }: Props) {
+// Filtros por variedad, por tipo de trabajo y por parcela
+function FiltrosTrabajos({ variedad, tipo, parcela, parcelas, onVariedad, onTipo, onParcela }: Props) {
   return (
     <section className="mb-6 space-y-3 rounded-lg bg-white p-4 shadow">
       <div className="flex flex-wrap items-center gap-2">
@@ -53,6 +56,24 @@ function FiltrosTrabajos({ variedad, tipo, onVariedad, onTipo }: Props) {
           </BotonFiltro>
         ))}
       </div>
+      {/* Las parcelas pueden ser muchas: en una lista desplegable ocupan menos */}
+      <label className="flex items-center gap-2">
+        <span className="w-16 text-sm font-semibold text-gray-600">Parcela</span>
+        <select
+          value={parcela}
+          onChange={(e) => onParcela(e.target.value)}
+          className="rounded border border-gray-300 bg-white p-2 text-sm"
+        >
+          <option value="">Todas</option>
+          {parcelas
+            .filter((p) => p.trabajos > 0 || p.nombre === parcela)
+            .map((p) => (
+              <option key={p.id} value={p.nombre}>
+                {p.nombre}
+              </option>
+            ))}
+        </select>
+      </label>
     </section>
   )
 }

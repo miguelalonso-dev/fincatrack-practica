@@ -5,12 +5,13 @@ import { ESTILO_TIPO } from '../utils/estiloTipo'
 // Lo que recibe la tarjeta desde fuera (props)
 interface Props {
   trabajo: Trabajo
+  puedeEditar: boolean // sin sesión no se enseñan los botones
   onEditar: (trabajo: Trabajo) => void
   onEliminar: (trabajo: Trabajo) => void
 }
 
 // Tarjeta de un trabajo: solo lo pinta y avisa de los clics (no tiene estado)
-function TarjetaTrabajo({ trabajo, onEditar, onEliminar }: Props) {
+function TarjetaTrabajo({ trabajo, puedeEditar, onEditar, onEliminar }: Props) {
   // Icono y colores de su tipo (si llega un tipo antiguo que ya no existe, se usa el de "Otro")
   const estilo = ESTILO_TIPO[trabajo.tipo] ?? ESTILO_TIPO.Otro
 
@@ -34,21 +35,23 @@ function TarjetaTrabajo({ trabajo, onEditar, onEliminar }: Props) {
         </p>
       )}
       <div className="mt-2 flex items-center justify-between">
-        <div className="flex gap-3">
-          <button
-            onClick={() => onEditar(trabajo)}
-            className="text-sm text-blue-600 hover:underline"
-          >
-            Editar
-          </button>
-          <button
-            onClick={() => onEliminar(trabajo)}
-            className="text-sm text-red-600 hover:underline"
-          >
-            Eliminar
-          </button>
-        </div>
-        <span className="font-semibold">{euros(trabajo.gasto)}</span>
+        {puedeEditar && (
+          <div className="flex gap-3">
+            <button
+              onClick={() => onEditar(trabajo)}
+              className="text-sm text-blue-600 hover:underline"
+            >
+              Editar
+            </button>
+            <button
+              onClick={() => onEliminar(trabajo)}
+              className="text-sm text-red-600 hover:underline"
+            >
+              Eliminar
+            </button>
+          </div>
+        )}
+        <span className="ml-auto font-semibold">{euros(trabajo.gasto)}</span>
       </div>
     </li>
   )

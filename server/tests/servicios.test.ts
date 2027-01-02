@@ -10,6 +10,7 @@ vi.mock('../src/lib/db.js', () => ({
 const { sql } = await import('../src/lib/db.js')
 const servicio = await import('../src/services/trabajosService.js')
 const { obtenerTipos } = await import('../src/services/tiposService.js')
+const { buscarOCrearParcela, obtenerParcelas } = await import('../src/services/parcelasService.js')
 
 const query = vi.mocked(sql.query)
 
@@ -43,6 +44,21 @@ describe('tiposService', () => {
   })
 })
 
+describe('parcelasService', () => {
+  it('obtenerParcelas usa LEFT JOIN para contar también las que no tienen trabajos', async () => {
+    query.mockResolvedValue([{ nombre: 'Parcela 1', trabajos: 0 }] as never)
+    expect(await obtenerParcelas()).toEqual([{ nombre: 'Parcela 1', trabajos: 0 }])
+    expect(textoSql(0)).toContain('LEFT JOIN trabajos')
+  })
+
+  it('buscarOCrearParcela manda el nombre como parámetro y devuelve su id', async () => {
+    query.mockResolvedValue([{ id: 'id-parcela' }] as never)
+    expect(await buscarOCrearParcela('Parcela 1')).toBe('id-parcela')
+    expect(textoSql(0)).toContain('ON CONFLICT (LOWER(nombre))')
+    expect(parametros(0)).toEqual(['Parcela 1'])
+  })
+})
+
 describe('trabajosService: consultas parametrizadas', () => {
   it('obtenerTrabajos usa el JOIN y ordena por fecha', async () => {
     query.mockResolvedValue([] as never)
@@ -66,27 +82,36 @@ describe('trabajosService: consultas parametrizadas', () => {
   })
 
   it('crearTrabajo manda los 8 datos como parámetros, fuera del texto SQL', async () => {
-    query.mockResolvedValueOnce([{ id: ID }] as never).mockResolvedValueOnce([{ id: ID, ...datos }] as never)
+    // 1.ª consulta: la parcela. 2.ª: guardar el trabajo. 3.ª: leerlo completo
+    query
+      .mockResolvedValueOnce([{ id: 'id-parcela' }] as never)
+      .mockResolvedValueOnce([{ id: ID }] as never)
+      .mockResolvedValueOnce([{ id: ID, ...datos }] as never)
     const trabajo = await servicio.crearTrabajo(datos, 'id-riego')
     expect(trabajo).toEqual({ id: ID, ...datos })
-    expect(textoSql(0)).toContain('VALUES ($1, $2, $3, $4, $5, $6, $7, $8)')
-    expect(textoSql(0)).not.toContain('DROP TABLE')
-    expect(parametros(0)).toEqual(['2026-12-23', "P4'; DROP TABLE trabajos; --", 'Hass', 'Riego', 2, 6, 12, 'id-riego'])
+    expect(textoSql(1)).toContain('VALUES ($1, $2, $3, $4, $5, $6, $7, $8)')
+    expect(textoSql(0) + textoSql(1)).not.toContain('DROP TABLE')
+    expect(parametros(0)).toEqual(["P4'; DROP TABLE trabajos; --"])
+    expect(parametros(1)).toEqual(['2026-12-23', 'id-parcela', 'Hass', 'Riego', 2, 6, 12, 'id-riego'])
   })
 
   it('actualizarTrabajo usa WHERE id = $9 y devuelve el trabajo editado', async () => {
-    query.mockResolvedValueOnce([{ id: ID }] as never).mockResolvedValueOnce([{ id: ID, ...datos }] as never)
+    // 1.ª consulta: la parcela. 2.ª: guardar el trabajo. 3.ª: leerlo completo
+    query
+      .mockResolvedValueOnce([{ id: 'id-parcela' }] as never)
+      .mockResolvedValueOnce([{ id: ID }] as never)
+      .mockResolvedValueOnce([{ id: ID, ...datos }] as never)
     const trabajo = await servicio.actualizarTrabajo(ID, datos, 'id-riego')
     expect(trabajo).toEqual({ id: ID, ...datos })
-    expect(textoSql(0)).toContain('WHERE id = $9')
-    expect(textoSql(0)).not.toContain('DROP TABLE')
-    expect(parametros(0)?.[8]).toBe(ID)
+    expect(textoSql(1)).toContain('WHERE id = $9')
+    expect(textoSql(0) + textoSql(1)).not.toContain('DROP TABLE')
+    expect(parametros(1)?.[8]).toBe(ID)
   })
 
   it('actualizarTrabajo devuelve undefined si el trabajo no existe', async () => {
-    query.mockResolvedValue([] as never)
+    query.mockResolvedValueOnce([{ id: 'id-parcela' }] as never).mockResolvedValueOnce([] as never)
     expect(await servicio.actualizarTrabajo(ID, datos, 'id-riego')).toBeUndefined()
-    expect(query).toHaveBeenCalledTimes(1)
+    expect(query).toHaveBeenCalledTimes(2)
   })
 
   it('borrarTrabajo usa WHERE id = $1 y devuelve true si existía', async () => {

@@ -3,12 +3,15 @@ import { useLocation, useNavigate } from 'react-router'
 import ResumenGastos from '../components/ResumenGastos'
 import ListaTrabajos from '../components/ListaTrabajos'
 import FiltrosTrabajos from '../components/FiltrosTrabajos'
+import ResumenMes from '../components/ResumenMes'
 import GraficoGastos from '../components/GraficoGastos'
 import type { FiltroTipo, FiltroVariedad, Trabajo } from '../types'
+import { useSesion } from '../hooks/useSesion'
 import { useTrabajos } from '../hooks/useTrabajos'
 
 function InicioPage() {
-  const { trabajos, cargando, error, eliminarTrabajo } = useTrabajos()
+  const { usuario } = useSesion()
+  const { trabajos, parcelas, cargando, error, eliminarTrabajo } = useTrabajos()
   const navigate = useNavigate()
   const location = useLocation()
 
@@ -20,14 +23,18 @@ function InicioPage() {
   // Filtros elegidos (al principio, todo)
   const [variedad, setVariedad] = useState<FiltroVariedad>('Todas')
   const [tipo, setTipo] = useState<FiltroTipo>('Todos')
+  const [parcela, setParcela] = useState('') // '' = todas
 
   // Los trabajos que cumplen los filtros. useMemo: solo se recalcula si cambia algo
   const filtrados = useMemo(
     () =>
       trabajos.filter(
-        (t) => (variedad === 'Todas' || t.variedad === variedad) && (tipo === 'Todos' || t.tipo === tipo),
+        (t) =>
+          (variedad === 'Todas' || t.variedad === variedad) &&
+          (tipo === 'Todos' || t.tipo === tipo) &&
+          (parcela === '' || t.parcela === parcela),
       ),
-    [trabajos, variedad, tipo],
+    [trabajos, variedad, tipo, parcela],
   )
 
   // El mensaje se quita solo a los 3 segundos
@@ -49,6 +56,7 @@ function InicioPage() {
   function quitarFiltros() {
     setVariedad('Todas')
     setTipo('Todos')
+    setParcela('')
   }
 
   return (
@@ -66,8 +74,17 @@ function InicioPage() {
           {error}
         </p>
       )}
-      <FiltrosTrabajos variedad={variedad} tipo={tipo} onVariedad={setVariedad} onTipo={setTipo} />
+      <FiltrosTrabajos
+        variedad={variedad}
+        tipo={tipo}
+        parcela={parcela}
+        parcelas={parcelas}
+        onVariedad={setVariedad}
+        onTipo={setTipo}
+        onParcela={setParcela}
+      />
       <ResumenGastos trabajos={filtrados} />
+      <ResumenMes trabajos={filtrados} />
       <GraficoGastos trabajos={filtrados} />
       {cargando ? (
         <p className="text-gray-500">Cargando trabajos…</p>
@@ -79,7 +96,12 @@ function InicioPage() {
           </button>
         </p>
       ) : (
-        <ListaTrabajos trabajos={filtrados} onEliminar={eliminarTrabajo} onEditar={editarTrabajo} />
+        <ListaTrabajos
+          trabajos={filtrados}
+          puedeEditar={usuario !== null}
+          onEliminar={eliminarTrabajo}
+          onEditar={editarTrabajo}
+        />
       )}
     </>
   )

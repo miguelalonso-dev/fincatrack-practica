@@ -3,6 +3,9 @@ import type { NextFunction, Request, Response } from 'express'
 import cors from 'cors'
 import helmet from 'helmet'
 import { rateLimit } from 'express-rate-limit'
+import { soloOrigenesPermitidos } from './middleware/origen.js'
+import { parcelasRouter } from './routes/parcelas.js'
+import { sesionRouter } from './routes/sesion.js'
 import { tiposRouter } from './routes/tipos.js'
 import { trabajosRouter } from './routes/trabajos.js'
 
@@ -19,15 +22,18 @@ app.use(helmet())
 const ORIGENES_PERMITIDOS = ['http://localhost:5173', 'https://fincatrack-practica.vercel.app']
 app.use(cors({ origin: ORIGENES_PERMITIDOS }))
 
+// Y solo ellas pueden cambiar algo (CSRF: otra web que aproveche una sesión abierta)
+app.use(soloOrigenesPermitidos(ORIGENES_PERMITIDOS))
+
 // Convierte el cuerpo JSON en un objeto (req.body). Máximo 10 kB: un trabajo ocupa mucho menos
 app.use(express.json({ limit: '10kb' }))
 
-// Límite de peticiones: 100 cada 15 minutos por IP, para frenar abusos
+// Límite de peticiones: 300 cada 15 minutos por IP, para frenar abusos
 app.use(
   '/api',
   rateLimit({
     windowMs: 15 * 60 * 1000,
-    limit: 100,
+    limit: 300,
     standardHeaders: 'draft-8',
     legacyHeaders: false,
     message: { error: 'Demasiadas peticiones. Prueba dentro de unos minutos' },
@@ -39,7 +45,9 @@ app.get('/api/salud', (_req, res) => {
   res.json({ ok: true })
 })
 
-// Las rutas de los tipos y de los trabajos
+// Las rutas de la API
+app.use('/api/sesion', sesionRouter)
+app.use('/api/parcelas', parcelasRouter)
 app.use('/api/tipos', tiposRouter)
 app.use('/api/trabajos', trabajosRouter)
 

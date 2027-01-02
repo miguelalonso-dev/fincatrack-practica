@@ -43,15 +43,16 @@ Cada tipo tiene un icono y un color de borde. Están en un único sitio,
 
 ## 4. Filtros
 
-Componente `FiltrosTrabajos.tsx`, con dos filas de botones: **variedad**
-(Todas, Hass, Bacon, Naranjo, Limonero) y **tipo** (Todos y los 6 tipos).
+Componente `FiltrosTrabajos.tsx`, con dos filas de botones y una lista: **variedad**
+(Todas, Hass, Bacon, Naranjo, Limonero) , **tipo** (Todos y los 6 tipos)
+y **parcela** (una lista desplegable, porque puede haber muchas).
 
 - El estado de los filtros vive en `InicioPage`. El componente solo los
   enseña y avisa cuando cambian (datos por props, avisos por funciones).
 - La lista filtrada se calcula con `useMemo` (estado derivado): no se
   guarda, se calcula a partir de los trabajos y los filtros.
-- El resumen, el gráfico y la lista reciben los **mismos trabajos
-  filtrados**, así que cambian los tres a la vez.
+- Los dos resúmenes, el gráfico y la lista reciben los **mismos trabajos
+  filtrados**, así que cambian todos a la vez.
 - Los botones usan `aria-pressed` para indicar cuál está activo.
 - Si los filtros dejan la lista vacía, aparece un aviso con el botón
   **Quitar filtros**.

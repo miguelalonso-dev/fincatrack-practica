@@ -1,5 +1,5 @@
 import { NavLink, Outlet } from 'react-router'
-import Acceso from './Acceso'
+import { useSesion } from '../hooks/useSesion'
 
 // Estilo del enlace del menú: verde relleno si es la página actual
 function estiloEnlace({ isActive }: { isActive: boolean }) {
@@ -9,6 +9,8 @@ function estiloEnlace({ isActive }: { isActive: boolean }) {
 }
 
 function Layout() {
+  const { usuario, comprobando, salir } = useSesion()
+
   return (
     <main className="min-h-screen bg-green-50 p-4 sm:p-8">
       <div className="mx-auto max-w-5xl">
@@ -27,7 +29,22 @@ function Layout() {
           <NavLink to="/tarifas" className={estiloEnlace}>
             Tarifas
           </NavLink>
-          <Acceso />
+          {usuario ? (
+            <button
+              type="button"
+              // Si no hay conexión, la sesión sigue abierta y el botón sigue aquí
+              onClick={() => salir().catch(() => {})}
+              className="rounded border border-green-700 px-3 py-2 text-green-800 hover:bg-green-100 sm:ml-auto"
+            >
+              Cerrar sesión ({usuario})
+            </button>
+          ) : (
+            !comprobando && (
+              <NavLink to="/entrar" className={(estado) => `${estiloEnlace(estado)} sm:ml-auto`}>
+                Iniciar sesión
+              </NavLink>
+            )
+          )}
         </nav>
 
         {/* Aquí se pinta la página de la ruta actual */}
